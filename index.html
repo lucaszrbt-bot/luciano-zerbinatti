@@ -184,7 +184,8 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .heroi__grade{display:grid;grid-template-columns:minmax(0,1fr)}
   .heroi__foto{grid-row:1;margin:0 0 clamp(28px,4vw,40px)}
 }
-@media (min-width:48rem) and (max-height:32rem) and (pointer:coarse){
+@media (orientation:landscape) and (max-width:61.99rem) and (max-height:32rem) and (pointer:coarse){
+  .heroi__texto{padding-inline-end:calc(4rem + env(safe-area-inset-right))}
   .heroi__foto{grid-row:auto;margin:24px 0 0}
 }
 @media (min-width:62rem){
