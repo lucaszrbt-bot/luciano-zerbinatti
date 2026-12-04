@@ -17,45 +17,57 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="contato-whatsapp" content="5547999712607">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#10110D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
   color-scheme:light;
-  --marinho:#1D3557;
-  --azul:#457B9D;
-  --salmao:#F28B6E;
-  --off-white:#F8FAFC;
-  --chumbo:#1E293B;
-  --azul-texto:#36678C;
-  --azul-claro:#A8C5DD;
-  --fundo-azul:#EEF3F8;
-  --salmao-claro:#F6A890;
-  --salmao-texto:#B04E36;
-  --fundo-salmao:#FDF1EC;
-  --papel:#FFFFFF;
-  --papel-2:var(--off-white);
-  --cartao:#FFFFFF;
-  --tinta:var(--chumbo);
-  --tinta-2:#475569;
-  --linha:#D9E3EC;
-  --linha-forte:#94A3B8;
-  --selo-1:var(--marinho);
-  --selo-2:var(--chumbo);
+  --preto:#10110D;
+  --carvao:#1B1D16;
+  --limao:#C4FF00;
+  --limao-claro:#D9FF58;
+  --off-white:#F6F5EC;
+  --verde-texto:#405600;
+  --tinta-inversa:var(--off-white);
+  --tinta-2-inversa:#D4D6C8;
+  --linha-inversa:#4E5444;
+  --traco-inverso:#90977E;
+  --papel:var(--off-white);
+  --papel-2:#E8E9DC;
+  --cartao:#FFFEF7;
+  --tinta:var(--preto);
+  --tinta-2:#4B4E40;
+  --titulo:var(--preto);
+  --acento-texto:var(--verde-texto);
+  --agulha:var(--verde-texto);
+  --linha:#C9CCBB;
+  --linha-forte:#737865;
+  --selo-1:var(--preto);
+  --selo-2:var(--carvao);
   --placa:#FFFFFF;
-  --sombra:rgba(29,53,87,.28);
-  --foco:var(--marinho);
-  --fonte:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sombra:rgba(16,17,13,.30);
+  --foco:var(--preto);
+  --fonte:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  --fonte-titulo:"Archivo Narrow","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --fonte-rotulo:var(--fonte-titulo);
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-in-out:cubic-bezier(.77,0,.175,1);
   --dur-press:140ms;
   --calha:20px;
   --cabecalho-h:60px;
   --faixa-h:76px;
+}
+.cabecalho,.nav-secoes,.heroi,.case__destaque,.radios__dial,.final,.rodape{
+  --titulo:var(--tinta-inversa);
+  --tinta-2:var(--tinta-2-inversa);
+  --linha:var(--linha-inversa);
+  --linha-forte:var(--traco-inverso);
+  --acento-texto:var(--limao);
+  --agulha:var(--limao);
+  --foco:var(--limao);
 }
 @media (min-width:48rem){:root{--calha:32px;--cabecalho-h:72px}}
 @media (min-width:72rem){:root{--calha:48px}}
@@ -73,9 +85,9 @@ body{
   margin:0;background:var(--papel);color:var(--tinta);
   font-family:var(--fonte);font-size:1.0625rem;line-height:1.6;overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  caret-color:var(--marinho);accent-color:var(--marinho);
+  caret-color:var(--preto);accent-color:var(--preto);
 }
-::selection{background:var(--azul-claro);color:var(--marinho)}
+::selection{background:var(--limao);color:var(--preto)}
 img,svg{display:block;max-width:100%}
 img{height:auto}
 p,h1,h2,h3,h4,ul,ol,figure{margin:0}
@@ -84,43 +96,43 @@ a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:4px}
 .container{width:min(100% - 2 * var(--calha),76rem);margin-inline:auto}
 .so-leitor{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.pular{position:absolute;left:var(--calha);top:-80px;z-index:100;background:var(--marinho);color:#FFFFFF;padding:12px 16px;border-radius:8px;font-weight:700}
+.pular{position:absolute;left:var(--calha);top:-80px;z-index:100;background:var(--preto);color:var(--off-white);padding:12px 16px;border-radius:8px;font-weight:700}
 .pular:focus{top:12px}
-.pular:focus-visible{outline-color:#FFFFFF;box-shadow:0 0 0 9px var(--marinho)}
+.pular:focus-visible{outline-color:var(--limao);box-shadow:0 0 0 9px var(--preto)}
 main:focus{outline:none}
 
 .titulo-sistema{font-weight:700;font-size:clamp(2rem,3.2vw + 1rem,3.5rem);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 .titulo-sistema .leve{font-weight:300}
-.rotulo{font-family:var(--mono);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
-h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objetivo__frase,.filosofia,.final__frase,.letreiro{color:var(--marinho)}
+.rotulo{font-family:var(--fonte-rotulo);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
+h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objetivo__frase,.filosofia,.final__frase,.letreiro{color:var(--titulo)}
 
 .botao{
   display:inline-flex;align-items:center;justify-content:center;gap:12px;
   min-height:52px;padding:10px 10px 10px 24px;border:0;border-radius:999px;
-  background:var(--salmao);color:var(--marinho);
+  background:var(--limao);color:var(--preto);box-shadow:inset 0 0 0 1px var(--preto);
   font-family:var(--fonte);font-weight:700;font-size:1rem;line-height:1.2;letter-spacing:-.005em;
   text-align:center;text-wrap:balance;text-decoration:none;cursor:pointer;touch-action:manipulation;
   transition:background-color 160ms ease,transform var(--dur-press) var(--ease-out);
 }
 .botao::after{
   content:"";flex:none;width:32px;height:32px;border-radius:50%;
-  background:var(--marinho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F28B6E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+  background:var(--preto) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4FF00' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
   transition:transform 220ms var(--ease-out);
 }
 .botao:active{transform:scale(.97)}
 .botao--compacto{min-height:44px;padding:6px 6px 6px 18px;gap:10px;font-size:.9375rem}
 .botao--compacto::after{width:32px;height:32px}
 @media (hover:hover) and (pointer:fine){
-  .botao:hover{background:var(--salmao-claro)}
+  .botao:hover{background:var(--limao-claro)}
   .botao:hover::after{transform:translateX(3px)}
 }
 @media (prefers-reduced-motion:reduce){.botao::after{transition:none}}
 .cabecalho .botao{white-space:nowrap}
 
-.cabecalho{position:sticky;top:0;z-index:20;background:var(--papel);color:var(--marinho);border-bottom:1px solid var(--linha)}
+.cabecalho{position:sticky;top:0;z-index:20;background:var(--preto);color:var(--tinta-inversa);border-bottom:1px solid var(--linha)}
 .cabecalho__linha{display:flex;align-items:stretch;justify-content:space-between;gap:12px;min-height:var(--cabecalho-h)}
 .marca{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:44px;padding-left:20px;text-decoration:none}
-.marca::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:var(--salmao)}
+.marca::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:var(--limao)}
 .marca:focus-visible{outline-offset:-3px}
 .marca{margin-left:-8px;padding-left:28px}
 .marca::before{left:8px}
@@ -136,8 +148,8 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:.9375rem;line-height:1.2;text-align:center;color:var(--tinta-2);text-decoration:none;white-space:normal;transition:color 160ms ease}
   .cabecalho__fim{padding-left:28px;border-left:1px solid var(--linha)}
 }
-@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--marinho);text-decoration:underline}}
-.nav-secoes{background:var(--papel);color:var(--tinta-2);border-bottom:1px solid var(--linha)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--limao);text-decoration:underline}}
+.nav-secoes{background:var(--preto);color:var(--tinta-2);border-bottom:1px solid var(--linha)}
 .nav-secoes ul{display:flex;gap:0 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * var(--calha));padding-inline:calc(var(--calha) - 10px);scroll-padding-inline:calc(var(--calha) - 10px)}
 .nav-secoes ul::-webkit-scrollbar{display:none}
 .nav-secoes li{flex:none}
@@ -155,14 +167,14 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .nav-secoes ul[data-mais="dir"]{-webkit-mask-image:linear-gradient(to left,transparent,black 48px);mask-image:linear-gradient(to left,transparent,black 48px)}
 .nav-secoes ul[data-mais="esq"]{-webkit-mask-image:linear-gradient(to right,transparent,black 48px);mask-image:linear-gradient(to right,transparent,black 48px)}
 .nav-secoes ul[data-mais="esq dir"]{-webkit-mask-image:linear-gradient(to right,transparent,black 48px,black calc(100% - 48px),transparent);mask-image:linear-gradient(to right,transparent,black 48px,black calc(100% - 48px),transparent)}
-@media (hover:hover) and (pointer:fine){.nav-secoes a:hover{color:var(--marinho);text-decoration:underline}}
+@media (hover:hover) and (pointer:fine){.nav-secoes a:hover{color:var(--limao);text-decoration:underline}}
 @media (min-width:72rem){.nav-secoes{display:none}}
 
-.heroi{padding-block:clamp(40px,6vw,88px) clamp(48px,6vw,88px);background:var(--fundo-azul)}
+.heroi{padding-block:clamp(40px,6vw,88px) clamp(48px,6vw,88px);background:var(--preto);color:var(--tinta-inversa)}
 .heroi h1{font-weight:700;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
 .heroi__eu{display:block;margin-bottom:clamp(10px,1.2vw,18px);font-weight:300;font-size:clamp(1.25rem,1.2vw + 1rem,2rem);line-height:1.2;letter-spacing:-.02em;color:var(--tinta-2)}
 .heroi__frase{display:block;font-size:clamp(2.375rem,5.4vw + .75rem,5.75rem);max-width:15em}
-.heroi__frase em{font-style:normal;color:var(--azul)}
+.heroi__frase em{font-style:normal;color:var(--limao)}
 .heroi__sub{margin-top:clamp(24px,3.2vw,48px);font-size:clamp(1.125rem,.6vw + 1rem,1.375rem);line-height:1.5;max-width:34ch;text-wrap:pretty}
 .heroi__acoes{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}
 .heroi__acoes .botao{width:100%;justify-content:space-between;text-align:left}
@@ -171,7 +183,7 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .elo-como:active svg{transform:scale(.94)}
 @media (hover:hover) and (pointer:fine){
   .elo-como:hover span[data-fala]{text-decoration:underline}
-  .elo-como:hover svg{background:var(--marinho);border-color:var(--marinho);color:#FFFFFF;transform:translateY(3px)}
+  .elo-como:hover svg{background:var(--limao);border-color:var(--limao);color:var(--preto);transform:translateY(3px)}
 }
 @media (prefers-reduced-motion:reduce){.elo-como svg{transition:none}}
 @media (min-width:30rem){
@@ -179,7 +191,7 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .heroi__acoes .botao{width:auto;justify-content:center}
 }
 .heroi__foto{max-width:30rem;margin-top:24px}
-.heroi__foto img{width:100%;aspect-ratio:1 / 1;object-fit:cover;object-position:50% 21%;border-radius:16px;background:var(--marinho)}
+.heroi__foto img{width:100%;aspect-ratio:1 / 1;object-fit:cover;object-position:50% 21%;border-radius:16px;background:var(--preto)}
 @media (min-width:48rem){
   .heroi__grade{display:grid;grid-template-columns:minmax(0,1fr)}
   .heroi__foto{grid-row:1;margin:0 0 clamp(28px,4vw,40px)}
@@ -205,9 +217,9 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .heroi__fatos{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(36px,5vw,72px);border-block:1px solid var(--linha)}
 .heroi__fatos li + li{border-top:1px solid var(--linha)}
 .heroi__fatos a{display:grid;grid-template-columns:7rem minmax(0,1fr);align-items:baseline;column-gap:16px;min-height:56px;padding-block:14px;text-decoration:none;font-size:.9375rem;line-height:1.45;color:var(--tinta-2);text-wrap:balance}
-.heroi__fatos b{font-family:var(--mono);font-weight:500;font-size:.8125rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--azul-texto)}
+.heroi__fatos b{font-family:var(--fonte-rotulo);font-weight:500;font-size:.8125rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--acento-texto)}
 .heroi__fatos a span,.presets__nome{text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:var(--linha-forte)}
-@media (hover:hover) and (pointer:fine){.heroi__fatos a:hover span{color:var(--marinho);text-decoration-color:currentColor}}
+@media (hover:hover) and (pointer:fine){.heroi__fatos a:hover span{color:var(--limao);text-decoration-color:currentColor}}
 @media (min-width:56rem){
   .heroi__fatos{grid-template-columns:repeat(4,minmax(0,1fr))}
   .heroi__fatos li + li{border-top:0;border-left:1px solid var(--linha)}
@@ -220,7 +232,7 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .dial__trilho{position:absolute;inset:0 6px}
 .dial__ano{
   position:absolute;top:0;left:calc((var(--ano) - 1984.5) / 42 * 100%);transform:translateX(-50%);
-  font-family:var(--mono);font-weight:500;font-size:.75rem;line-height:1;
+  font-family:var(--fonte-rotulo);font-weight:500;font-size:.75rem;line-height:1;
   letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--tinta-2);
 }
 .dial__ano:first-of-type{left:0;transform:none}
@@ -230,8 +242,8 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .dial__ticks{position:absolute;left:0;bottom:0;width:100%;height:28px;color:var(--linha-forte)}
 .dial__curso{position:absolute;top:0;bottom:0;left:calc(.5 / 42 * 100%);width:calc(41 / 42 * 100%);pointer-events:none}
 .dial__agulha{position:absolute;inset:0;transform:translateX(100%)}
-.dial__agulha::before{content:"";position:absolute;top:18px;bottom:0;left:-1px;width:2px;border-radius:1px;background:var(--azul)}
-.dial__agulha::after{content:"";position:absolute;top:14px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--azul)}
+.dial__agulha::before{content:"";position:absolute;top:18px;bottom:0;left:-1px;width:2px;border-radius:1px;background:var(--agulha)}
+.dial__agulha::after{content:"";position:absolute;top:14px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--agulha)}
 .dial--abertura{height:76px}
 .dial--abertura .dial__ticks{height:40px}
 .dial--abertura .dial__agulha::before{top:22px}
@@ -258,7 +270,7 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .selo--placa-alta img{position:absolute;inset:8% 0;margin:0 auto;width:auto;height:84%;max-width:none;max-height:none;padding:4px;background:var(--placa);border-radius:6px}
 .selo--nome{padding:6px 8px;color:#FFFFFF;text-align:center}
 .selo__nome{font-weight:700;font-size:clamp(.8125rem,1.1vw,1.125rem);line-height:1.05;letter-spacing:-.02em}
-.selo__nome small{display:block;margin-top:.4em;font-family:var(--mono);font-weight:500;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:rgb(255 255 255 / .8)}
+.selo__nome small{display:block;margin-top:.4em;font-family:var(--fonte-rotulo);font-weight:500;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:rgb(255 255 255 / .8)}
 .selo--transamerica{--m1:#F5141E;--m2:#9B0A10}
 .selo--nativa{--m1:#523588;--m2:#27AF9C;--e:1.24}
 .selo--difusora{--m1:#1F1F1F;--m2:#4A3A0C;--e:1.24}
@@ -281,9 +293,9 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .presets__lista a{display:grid;align-content:start;gap:8px;min-height:44px;text-decoration:none}
 .presets__lista .selo{transition:transform var(--dur-press) var(--ease-out)}
 .presets__lista a:active .selo{transform:scale(.97)}
-.presets__lista .selo{box-shadow:inset 0 0 0 1px rgb(29 53 87 / .1)}
+.presets__lista .selo{box-shadow:inset 0 0 0 1px rgb(16 17 13 / .12)}
 .presets__nome{font-weight:500;font-size:.8125rem;line-height:1.3;color:var(--tinta-2);text-wrap:balance}
-@media (hover:hover) and (pointer:fine){.presets__lista a:hover .presets__nome{color:var(--marinho);text-decoration-color:currentColor}}
+@media (hover:hover) and (pointer:fine){.presets__lista a:hover .presets__nome{color:var(--limao);text-decoration-color:currentColor}}
 @media (max-width:22.49rem){.presets__nome{font-size:.75rem}}
 @media (min-width:26rem){.presets__lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:48rem){.presets__lista{gap:20px 16px}.presets__nome{font-size:.875rem}}
@@ -298,9 +310,9 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 @media (min-width:62rem){.como__grade{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;align-items:start}}
 .numeros{display:grid;grid-template-columns:minmax(0,1fr);margin-top:-4px;border-top:1px solid var(--linha)}
 .numero{position:relative;display:grid;grid-template-columns:7.25rem minmax(0,1fr);column-gap:16px;align-content:start;padding-block:22px 26px;border-bottom:1px solid var(--linha)}
-.numero::before{content:"";position:absolute;top:-1px;left:0;width:40px;height:3px;background:var(--salmao)}
+.numero::before{content:"";position:absolute;top:-1px;left:0;width:40px;height:3px;background:linear-gradient(to right,var(--verde-texto) 22%,var(--limao) 22%)}
 .numero__valor{grid-row:1 / span 2;display:block;font-weight:600;font-size:clamp(3rem,3.4vw + 1.6rem,4.75rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums}
-.numero__unidade{display:block;margin-top:10px;font-family:var(--mono);font-weight:500;font-size:.75rem;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--salmao-texto)}
+.numero__unidade{display:block;margin-top:10px;font-family:var(--fonte-rotulo);font-weight:500;font-size:.75rem;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--acento-texto)}
 .numero__rotulo{display:block;grid-column:2;font-size:1rem;line-height:1.45;text-wrap:pretty}
 .numero__fonte{display:block;grid-column:2;margin-top:8px;font-size:.875rem;line-height:1.45;color:var(--tinta-2);text-wrap:pretty}
 .numero__fonte a{color:inherit}
@@ -320,11 +332,11 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .numero--largo .numero__citacao{margin-top:0}
 }
 
-.letreiro{overflow:hidden;padding-block:clamp(48px,7vw,104px) clamp(40px,6vw,88px);user-select:none;-webkit-user-select:none}
+.letreiro{background:var(--preto);color:var(--off-white);overflow:hidden;padding-block:clamp(48px,7vw,104px) clamp(40px,6vw,88px);user-select:none;-webkit-user-select:none}
 .letreiro__trilho{display:flex;align-items:center;gap:clamp(20px,3vw,48px);width:max-content;white-space:nowrap;font-weight:700;font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:-.04em;transform:translateX(-4%)}
-.letreiro__trilho svg{flex:none;width:.42em;height:.42em;color:var(--salmao)}
+.letreiro__trilho svg{flex:none;width:.42em;height:.42em;color:var(--limao)}
 @supports (-webkit-text-stroke:1px #000){
-  .letreiro__vazado{color:var(--papel);-webkit-text-stroke:3px var(--azul);paint-order:stroke fill}
+  .letreiro__vazado{color:var(--preto);-webkit-text-stroke:3px var(--limao);paint-order:stroke fill}
 }
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
@@ -333,12 +345,12 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   }
 }
 
-.frentes{background:var(--fundo-azul);padding-block:clamp(64px,9vw,128px)}
+.frentes{background:var(--papel-2);padding-block:clamp(64px,9vw,128px)}
 .frentes .titulo-sistema{margin-bottom:clamp(28px,4vw,56px)}
 .frente{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:clamp(24px,4.4vw,56px);background:var(--cartao);border:1px solid var(--linha);border-radius:16px}
 .frente + .frente{margin-top:16px}
 .frente__cabeca{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.frente__num{font-family:var(--mono);font-weight:500;font-size:.8125rem;line-height:1;letter-spacing:.04em;color:var(--azul-texto)}
+.frente__num{font-family:var(--fonte-rotulo);font-weight:500;font-size:.8125rem;line-height:1;letter-spacing:.04em;color:var(--acento-texto)}
 .frente__num::before{content:"0"}
 .frente h3{font-weight:700;font-size:clamp(1.75rem,1.6vw + 1.3rem,2.75rem);line-height:1.08;letter-spacing:-.03em}
 .fala{font-size:clamp(1.125rem,.4vw + 1.03rem,1.25rem);line-height:1.6}
@@ -347,8 +359,8 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .fala p + p{margin-top:1em}
 .fala b{font-weight:700}
 @media (min-width:62rem){.frente{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}}
-.maxima{margin-block:clamp(40px,6vw,72px);padding-block:clamp(56px,8vw,112px);background:var(--marinho);color:#FFFFFF;--foco:#FFFFFF}
-.maxima .container::before{content:"";display:block;width:40px;height:3px;background:var(--salmao);margin-bottom:clamp(16px,2vw,24px)}
+.maxima{margin-block:clamp(40px,6vw,72px);padding-block:clamp(56px,8vw,112px);background:var(--limao);color:var(--preto);--foco:var(--preto)}
+.maxima .container::before{content:"";display:block;width:40px;height:3px;background:var(--preto);margin-bottom:clamp(16px,2vw,24px)}
 .maxima__antes{display:block;font-weight:500;font-size:clamp(1.125rem,.8vw + 1rem,1.5rem);line-height:1.3}
 .maxima__frase{display:block;margin-top:12px;font-weight:700;font-size:clamp(2.25rem,5vw + .6rem,5rem);line-height:1.05;letter-spacing:-.035em;text-wrap:balance;max-width:17ch}
 .fala .licao{margin-block:32px}
@@ -378,10 +390,10 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .case__capa--selos .selo img{max-width:calc(74% * var(--e,1));max-height:calc(46% * var(--e,1))}
 .case__capa--selos .selo:only-child img{max-width:calc(56% * var(--e,1));max-height:calc(52% * var(--e,1))}
 .case__legenda{padding:12px 20px 0;font-size:.8125rem;line-height:1.5;color:var(--tinta-2);text-wrap:pretty}
-.case__legenda a{color:var(--marinho)}
+.case__legenda a{color:var(--preto)}
 .case__corpo{display:flex;flex-direction:column;flex:1;gap:12px;padding:20px 20px 24px}
 .frentes-tags{display:flex;flex-wrap:wrap;order:-1}
-.frentes-tags span:not(.so-leitor){font-family:var(--mono);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-texto)}
+.frentes-tags span:not(.so-leitor){font-family:var(--fonte-rotulo);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--acento-texto)}
 .frentes-tags span:not(.so-leitor) ~ span:not(.so-leitor)::before{content:"·";content:"·" / "";margin-inline:.5em;color:var(--linha-forte)}
 .case h3{font-weight:700;font-size:1.5rem;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
 .case__papel{font-size:.9375rem;line-height:1.45;font-weight:600;text-wrap:balance}
@@ -397,19 +409,58 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 @media (prefers-reduced-motion:reduce){.case__mais summary::after,.destaque__mais summary::after{transition:none}}
 .case__mais ul{display:grid;gap:8px;margin:4px 0 8px;padding-left:18px;list-style:disc}
 .case__mais li{font-size:.9375rem;line-height:1.5;color:var(--tinta-2);text-wrap:pretty}
-@media (hover:hover) and (pointer:fine){.case__mais summary:hover,.destaque__mais summary:hover{color:var(--azul-texto)}}
-.nav a:active,.nav-secoes a:active,.heroi__fatos a:active span,.case__mais summary:active,.destaque__mais summary:active{color:var(--azul-texto)}
+@media (hover:hover) and (pointer:fine){.case__mais summary:hover,.destaque__mais summary:hover{color:var(--acento-texto)}}
+.nav a:active,.nav-secoes a:active,.heroi__fatos a:active span,.case__mais summary:active,.destaque__mais summary:active{color:var(--acento-texto)}
 .marca:active,.numero__fonte a:active,.case__legenda a:active,.case__destaque a:active{opacity:.85}
 @media (hover:hover) and (pointer:fine){.numero__fonte a:hover,.case__legenda a:hover,.case__destaque a:hover{text-decoration-thickness:3px}}
 
-.case__destaque{margin:4px -20px;padding:22px 20px 10px;background:var(--fundo-azul)}
-.case__destaque-rotulo{font-family:var(--mono);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-texto)}
-.case__destaque h4{margin-top:8px;font-weight:700;font-size:clamp(1.5rem,1.1rem + 1.2vw,1.875rem);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
-.case__destaque-data{margin-top:6px;font-weight:600;font-size:.9375rem;line-height:1.45}
-.case__destaque-texto{margin-top:10px;font-size:1rem;line-height:1.55;text-wrap:pretty}
-.case__destaque-fonte{margin-top:10px;font-size:.875rem;line-height:1.5;color:var(--tinta-2);text-wrap:pretty}
-.case__destaque a{color:var(--marinho);text-decoration:underline}
-.destaque__mais{margin-top:12px;border-top:1px solid color-mix(in srgb,var(--marinho) 16%,transparent)}
+.case__destaque{
+  background:var(--preto);color:var(--tinta-inversa);padding:clamp(22px,4vw,56px);
+  border-top:5px solid var(--limao);min-width:0;color-scheme:light;
+}
+.backstage__cabecalho{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.backstage__cabecalho h4{font-size:clamp(2.25rem,5.4vw,4.5rem);font-weight:700;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.backstage__cabecalho h4 span{color:var(--limao)}
+.backstage__cabecalho > a,.backstage__original{display:inline-flex;align-items:center;min-height:44px;color:var(--limao);font-size:.9rem;font-weight:600;text-underline-offset:.22em}
+.backstage__intro{margin:8px 0 0;max-width:68ch;color:var(--tinta-2-inversa);text-wrap:pretty}
+.backstage__filme{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:18px 32px;margin-block:clamp(24px,4vw,48px);align-items:center}
+.backstage__descricao,.backstage__colecao,.backstage__tela{min-width:0}
+.backstage__rotulo{color:var(--limao);font:600 .8rem/1.5 var(--fonte-rotulo);text-transform:uppercase;letter-spacing:.065em}
+.backstage__titulo{margin:8px 0 0;color:var(--off-white);font-size:clamp(1.55rem,3.1vw,2.7rem);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.backstage__legenda{margin-top:8px;color:var(--tinta-2-inversa);font-size:.9375rem;line-height:1.55;text-wrap:pretty}
+.backstage__video{aspect-ratio:16 / 9;min-width:0;min-height:200px;background:var(--carvao);width:100%}
+.backstage__video iframe,.backstage__post iframe{display:block;width:100%;border:0}
+.backstage__video iframe{height:100%}
+.backstage__opcoes{display:flex;flex-wrap:wrap;gap:2px 12px;margin-block:8px 12px}
+.backstage__opcoes a{
+  display:inline-flex;align-items:center;min-height:44px;padding:4px 0;border-bottom:2px solid transparent;
+  color:var(--tinta-2-inversa);text-decoration:none;font-size:.875rem;font-weight:600;line-height:1.3;
+}
+.backstage__opcoes a[aria-current="true"]{color:var(--limao);border-bottom-color:var(--limao)}
+@media (hover:hover) and (pointer:fine){
+  .backstage__opcoes a:hover{color:var(--off-white);border-bottom-color:var(--traco-inverso)}
+}
+.backstage__colecoes{display:grid;gap:32px;align-items:start}
+.backstage__colecao{padding-top:18px;border-top:1px solid var(--linha-inversa)}
+.backstage__colecao h5{margin:0;color:var(--off-white);font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.2;letter-spacing:-.025em}
+.backstage__post{width:100%;max-width:540px;margin-inline:auto;container-type:inline-size;background:#fff}
+.backstage__post iframe{height:688px;height:calc(var(--altura-midia,100cqw) + 208px);background:#fff}
+.backstage__credito{padding-top:12px}
+.backstage__credito strong{display:block;color:var(--off-white);font-size:1.0625rem;line-height:1.35}
+.backstage__credito p{margin-top:4px}
+.backstage__edicoes{margin-top:clamp(24px,4vw,48px)}
+.backstage__edicoes a{color:var(--limao)}
+.backstage__fonte{margin-top:12px;max-width:72ch;color:var(--tinta-2-inversa);font-size:.875rem;line-height:1.55}
+@media (min-width:48rem){
+  .backstage__filme{grid-template-columns:minmax(0,.76fr) minmax(0,1.4fr)}
+  .backstage__colecoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,48px)}
+}
+@media (max-width:28rem){
+  .case__destaque{padding-inline:14px}
+  .backstage__post{width:calc(100% + 28px);max-width:none;margin-inline:-14px}
+}
+
+.destaque__mais{margin-top:12px;border-top:1px solid var(--linha-inversa)}
 .destaque__mais ul{display:grid;gap:6px;margin:4px 0 12px;padding-left:18px;list-style:disc}
 .destaque__mais li{font-size:.9375rem;line-height:1.5;text-wrap:pretty}
 
@@ -428,24 +479,22 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .case:nth-child(5):nth-last-child(2) .case__capa--selos{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr)}
   .case:nth-child(5):nth-last-child(2) .case__legenda{padding-bottom:16px}
 }
-.case--destaque{--pc:20px}
+.case--destaque .case__capa{aspect-ratio:3.3 / 1}
 @media (min-width:48rem){
-  .cases__grade > .case--destaque{grid-column:1 / -1}
-  .case--destaque .case__capa{aspect-ratio:4 / 1}
-  .case--destaque .case__legenda{padding-inline:var(--pc) calc(50% + var(--pc));background:linear-gradient(90deg,transparent 50%,var(--fundo-azul) 50%)}
-  .case--destaque .case__corpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(11,auto) 1fr;gap:0 calc(2 * var(--pc));padding:8px var(--pc) 24px}
-  .case--destaque .case__corpo > *{grid-column:1;margin-top:12px}
-  .case--destaque .case__corpo > .case__linha{margin-top:4px}
-  .case--destaque .case__corpo > .case__destaque{grid-column:2;grid-row:1 / -1;margin:-8px calc(-1 * var(--pc)) -24px;padding:20px var(--pc) 16px}
-}
-@media (min-width:72rem){
-  .case--destaque{--pc:32px}
-  .case--destaque .case__capa{aspect-ratio:6 / 1}
+  .cases__grade > .case--destaque{
+    grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);
+    grid-template-areas:"selo resumo" "galeria galeria";
+  }
+  .case--destaque .case__figura{grid-area:selo;display:flex;flex-direction:column;background:var(--papel-2)}
+  .case--destaque .case__capa{flex:1;min-height:12rem;aspect-ratio:auto}
+  .case--destaque .case__legenda{padding:10px 20px 14px}
+  .case--destaque .case__corpo{grid-area:resumo;padding:clamp(20px,3vw,40px)}
+  .case--destaque .case__destaque{grid-area:galeria}
 }
 
 .radios{padding-block:clamp(64px,9vw,128px) clamp(32px,5vw,72px);border-top:1px solid var(--linha)}
 .radios__topo p{margin-top:16px;font-size:1.125rem;line-height:1.55;color:var(--tinta-2);max-width:56ch;text-wrap:pretty}
-.radios__dial{margin-top:32px;padding-block:10px 12px;background:var(--papel);border-block:1px solid var(--linha)}
+.radios__dial{margin-top:32px;padding-block:10px 12px;background:var(--carvao);color:var(--tinta-inversa);border-block:1px solid var(--linha)}
 .radios__dial .dial{height:52px}
 .radios__dial--fixa{position:sticky;top:var(--cabecalho-h);z-index:10}
 .grade__linha{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-block:28px;border-bottom:1px solid var(--linha);scroll-margin-top:0}
@@ -453,7 +502,7 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 @media (max-height:30rem){.radios__dial--fixa{position:static}.radios--fixa .grade__linha{scroll-margin-top:0}}
 @media (max-height:20rem){.cabecalho{position:static}html{scroll-padding-top:16px}}
 .grade__linha:last-child{border-bottom:0}
-.grade__anos{font-family:var(--mono);font-weight:500;font-size:.8125rem;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--azul-texto)}
+.grade__anos{font-family:var(--fonte-rotulo);font-weight:500;font-size:.8125rem;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--acento-texto)}
 .grade__anos-nota{display:block;margin-top:4px;font-size:.75rem;letter-spacing:.04em;color:var(--tinta-2)}
 .grade__casa{display:flex;align-items:flex-start;gap:16px}
 .grade__casa .selo{flex:none;width:6rem}
@@ -475,17 +524,17 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 @media (prefers-reduced-motion:reduce){.dial--sintonia .dial__agulha{transition:none}}
 .dial--rolagem:not(.dial--sintonia) .dial__agulha{display:none}
 .grade--sintonia .grade__anos{color:var(--tinta-2);transition:color 150ms ease}
-.grade--sintonia .grade__linha--no-ar .grade__anos{color:var(--azul-texto)}
+.grade--sintonia .grade__linha--no-ar .grade__anos{color:var(--acento-texto)}
 .grade__docs{margin-top:10px;font-size:.9375rem;line-height:1.5;color:var(--tinta-2)}
 .grade__cargos{display:grid;gap:8px;margin-top:10px}
 .grade__cargos li{display:grid;grid-template-columns:5.75rem minmax(0,1fr);gap:12px;font-size:1rem;line-height:1.45}
 .grade__cargos li > span{text-wrap:balance}
-.grade__cargos b{font-family:var(--mono);font-weight:500;font-size:.8125rem;line-height:1.65;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.grade__cargos b{font-family:var(--fonte-rotulo);font-weight:500;font-size:.8125rem;line-height:1.65;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .grade__cargos-n{display:block;font-size:.875rem;color:var(--tinta-2)}
 .logos-legenda{margin-top:20px;font-size:.9375rem;line-height:1.5;color:var(--tinta-2);max-width:62ch}
 .selos-linha{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:10px;margin-block:12px 20px;max-width:36rem}
 
-.objetivo{background:var(--fundo-salmao);padding-block:clamp(48px,7vw,104px)}
+.objetivo{background:var(--preto);padding-block:clamp(48px,7vw,104px)}
 .objetivo__grade{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding:clamp(24px,5vw,72px);background:var(--cartao);border:1px solid var(--linha);border-radius:16px}
 .objetivo__frase{font-weight:600;font-size:clamp(1.75rem,3vw + .9rem,3.5rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;max-width:22ch}
 .convite p{font-size:clamp(1.125rem,.6vw + 1rem,1.375rem);line-height:1.45;max-width:24ch;text-wrap:balance}
@@ -496,7 +545,7 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .quem{padding-block:clamp(64px,9vw,128px)}
 .quem__grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .quem__foto img{width:100%;aspect-ratio:1200 / 911;object-fit:cover;border-radius:16px;background:var(--papel-2)}
-.quem__legenda{margin-top:10px;font-family:var(--mono);font-size:.75rem;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
+.quem__legenda{margin-top:10px;font-family:var(--fonte-rotulo);font-size:.75rem;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
 .filosofia{display:block;margin-top:24px;font-weight:600;font-size:clamp(1.5rem,1.8vw + 1.1rem,2.5rem);line-height:1.15;letter-spacing:-.025em;text-wrap:balance;max-width:22ch}
 @media (min-width:62rem){
   .quem__grade{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"titulo foto" "texto foto";grid-template-rows:auto 1fr;column-gap:72px;row-gap:28px;align-items:start}
@@ -505,33 +554,47 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .quem__texto{grid-area:texto}
 }
 
-.final{padding-block:clamp(72px,10vw,152px) clamp(56px,7vw,96px);background:var(--fundo-azul);border-top:1px solid var(--linha)}
+.final{padding-block:clamp(72px,10vw,152px) clamp(56px,7vw,96px);background:var(--preto);color:var(--tinta-inversa);border-top:1px solid var(--linha)}
 .final__frase{font-weight:700;font-size:clamp(2.25rem,5vw + .6rem,5rem);line-height:1.05;letter-spacing:-.035em;text-wrap:balance;max-width:16ch}
 .contato{margin-top:clamp(32px,4vw,48px)}
 .contato .botao{width:100%;max-width:28rem;justify-content:space-between;text-align:left}
 .contato__email{margin-top:20px;font-size:1.0625rem;line-height:1.5}
-.contato__email a{color:var(--marinho);font-weight:600;text-decoration-color:var(--azul);overflow-wrap:anywhere}
+.contato__email a{color:var(--limao);font-weight:600;text-decoration-color:var(--limao);overflow-wrap:anywhere}
 @media (hover:hover) and (pointer:fine){.contato__email a:hover{text-decoration-thickness:3px}}
 .contato__email a:active{opacity:.85}
 .despedida{margin-top:clamp(48px,7vw,88px);font-weight:500;font-size:clamp(1.375rem,1.2vw + 1.1rem,2rem);line-height:1.3;letter-spacing:-.015em}
 .whatsapp{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25D366;color:#FFFFFF;box-shadow:0 8px 24px var(--sombra);touch-action:manipulation;transition:background-color 160ms ease,transform var(--dur-press) var(--ease-out),opacity 180ms var(--ease-out),visibility 0s linear 0s}
-.whatsapp svg{width:32px;height:32px}
+.whatsapp svg{box-sizing:content-box;width:32px;height:32px;padding:5px;border-radius:50%;background:var(--preto)}
 .whatsapp:active{transform:scale(.94)}
 @media (hover:hover) and (pointer:fine){.whatsapp:hover{background:#1FB855}}
-.whatsapp:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px;box-shadow:0 0 0 9px var(--marinho),0 8px 24px var(--sombra)}
+.whatsapp:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px;box-shadow:0 0 0 9px var(--preto),0 8px 24px var(--sombra)}
 @media (min-width:48rem){.whatsapp{right:calc(24px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));width:64px;height:64px}.whatsapp svg{width:34px;height:34px}}
 .whatsapp--recolhido{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms var(--ease-out),visibility 0s linear 180ms}
 @media (prefers-reduced-motion:reduce){.whatsapp,.whatsapp--recolhido{transition:background-color 160ms ease}}
 @media (max-width:61.99rem){.cabecalho__fim{display:none}}
 html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.rodape{background:var(--marinho);color:#CBD5E1;font-family:var(--mono);font-size:.75rem;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;padding-block:24px calc(24px + env(safe-area-inset-bottom));--foco:#FFFFFF}
+.rodape{background:var(--carvao);color:var(--tinta-2-inversa);border-top:1px solid var(--linha-inversa);font-family:var(--fonte-rotulo);font-size:.75rem;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;padding-block:24px calc(24px + env(safe-area-inset-bottom));--foco:var(--limao)}
 .rodape .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-.rodape a{text-transform:none;letter-spacing:.02em;text-decoration-color:rgb(255 255 255 / .45);overflow-wrap:anywhere}
-@media (hover:hover) and (pointer:fine){.rodape a:hover{color:#FFFFFF;text-decoration-color:currentColor}}
+.rodape a{text-transform:none;letter-spacing:.02em;text-decoration-color:var(--traco-inverso);overflow-wrap:anywhere}
+@media (hover:hover) and (pointer:fine){.rodape a:hover{color:var(--limao);text-decoration-color:currentColor}}
 @media (max-width:61.99rem){.rodape{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media (min-width:62rem){.rodape .container{padding-right:72px}}
 .sem-quebra{white-space:nowrap}
 @media (forced-colors:active){.selo{forced-color-adjust:none}.botao,.whatsapp{border:2px solid ButtonText}}
+
+h1,h2,h3,h4,h5,.marca__nome,.como__resposta,.numero__valor,.letreiro__trilho,
+.maxima__frase,.licao__frase,.objetivo__frase,.filosofia,.final__frase,.citacao blockquote p{
+  font-family:var(--fonte-titulo);
+}
+.heroi h1,.titulo-sistema,.como__resposta,.numero__valor,.maxima__frase,.objetivo__frase,.final__frase,
+.backstage__cabecalho h4,.backstage__titulo{letter-spacing:-.015em}
+.heroi__eu{font-family:var(--fonte);font-weight:400;letter-spacing:0}
+.heroi__frase{font-size:clamp(2.5rem,5.4vw + .75rem,5.75rem)}
+@media (min-width:62rem){
+  .heroi__frase{font-size:clamp(2.5rem,3.55vw + .75rem,4.4rem)}
+  .heroi__sub{max-width:40ch}
+}
+.titulo-sistema .leve{font-weight:400}
 </style>
 <script type="application/ld+json">
 {
@@ -933,27 +996,6 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             <p class="case__linha">Studio FM 99,1 · Jaraguá do Sul (SC)</p>
             <p class="case__fonte">Sete documentos com o nome dele, três com cargo impresso.</p>
             <p class="case__resumo">O manual da nova programação, com o nome dele no fim, dá aos locutores a ordem das vinhetas, a hora certa e o slogan. Propostas de patrocínio de um programa da casa e de boletins de serviço também trazem o nome dele; a do programa traz o cargo de coordenador. Na volta, em 2012, um recado com o nome dele remarca a reunião artística dos locutores, no mês em que a rádio preparava a grade nova de junho.</p>
-            <section class="case__destaque" aria-labelledby="case-studio-fm-backstage-t">
-              <p class="case__destaque-rotulo">Backstage Studio FM</p>
-              <h4 id="case-studio-fm-backstage-t">Ana Castela no Backstage de verão</h4>
-              <p class="case__destaque-data">12 de janeiro de 2023 · Tonin Centro Eventos</p>
-              <p class="case__destaque-texto">O Backstage é a série de shows da própria Studio FM: entrada só com convite, distribuído pela programação da 99,1, e patrocinadores no oferecimento. Ana Castela fez a edição especial de verão.</p>
-              <p class="case__destaque-fonte">Material da rádio, sem o nome dele. Fonte: página da promoção no site da Studio FM e <a href="https://www.youtube.com/watch?v=RNw1zjkSbcE" target="_blank" rel="noopener">vídeo da rádio no YouTube<span class="so-leitor">, abre em nova aba</span></a>, de 19/01/2023.</p>
-              <details class="destaque__mais">
-                <summary>Outras edições do Backstage<span class="so-leitor">: Studio FM</span></summary>
-                <ul>
-                  <li>2015: Bruninho e Davi, no que a rádio chama de primeiro Backstage; Gabriel Valim.</li>
-                  <li>2016: Bruno e Sibilla; Felipe Araújo; João Neto e Frederico, no aniversário da rádio.</li>
-                  <li>2017: Os Travessos; Loubet, Gabriel Valim, Nando e Leo e Pedro Felipe, no aniversário.</li>
-                  <li>2019: Bruninho e Davi, nos 30 anos da rádio.</li>
-                  <li>2022: Diego e Victor Hugo; Hugo e Tiago; As Marcianas; US Agroboy, nos 33 anos.</li>
-                  <li>2023: Hungria Hip Hop, nos 34 anos.</li>
-                  <li>2024: Júlia e Rafaela.</li>
-                  <li>2025: Country Beat, nos 36 anos.</li>
-                  <li>2026: Corpo e Alma; Lucas e Higor, nos 37 anos, marcado para 4 de dezembro.</li>
-                </ul>
-              </details>
-            </section>
             <details class="case__mais">
               <summary>O que os documentos mostram<span class="so-leitor">: Nova programação da Studio FM</span></summary>
               <ul>
@@ -969,6 +1011,113 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             <div class="case__capa case__capa--selos"><span class="selo selo--studiofm"><img src="assets/logo-studiofm-atual.png" width="500" height="228" alt="Studio FM 99,1" loading="lazy" decoding="async"></span></div>
             <figcaption class="case__legenda">Logo atual da Studio FM 99,1.</figcaption>
           </figure>
+          <section id="backstage" class="case__destaque" aria-labelledby="case-studio-fm-backstage-t">
+            <header class="backstage__cabecalho">
+              <h4 id="case-studio-fm-backstage-t">Backstage <span>Studio FM</span></h4>
+              <a href="https://www.facebook.com/studiofm99.1/" target="_blank" rel="noopener">Facebook da Studio FM</a>
+            </header>
+            <p class="backstage__intro">Os convites para os shows do Backstage são distribuídos pela programação da 99,1 de Jaraguá do Sul. Os cartazes, fotografias e vídeos desta seleção são publicações da emissora.</p>
+            <div class="backstage__filme" data-canal="youtube">
+              <div class="backstage__descricao">
+                <p class="backstage__rotulo">Registros dos shows</p>
+                <div aria-live="polite" aria-atomic="true">
+                  <h5 class="backstage__titulo" data-nome-ativo>Ana Castela no Backstage de verão</h5>
+                  <p class="backstage__legenda" data-legenda-ativa>12 de janeiro de 2023 · Tonin Centro Eventos. A Studio FM publicou o registro em 19 de janeiro.</p>
+                </div>
+                <nav class="backstage__opcoes" aria-label="Escolher o registro de um show">
+                  <a href="https://www.youtube.com/watch?v=RNw1zjkSbcE" target="_blank" rel="noopener" aria-controls="backstage-video" aria-current="true"
+                     data-incorporar="https://www.youtube-nocookie.com/embed/RNw1zjkSbcE?playsinline=1&amp;rel=0" data-titulo="Ana Castela no Backstage de verão"
+                     data-legenda="12 de janeiro de 2023 · Tonin Centro Eventos. A Studio FM publicou o registro em 19 de janeiro.">Ana Castela</a>
+                  <a href="https://www.youtube.com/watch?v=Fq2Ic1JStC4" target="_blank" rel="noopener" aria-controls="backstage-video"
+                     data-incorporar="https://www.youtube-nocookie.com/embed/Fq2Ic1JStC4?playsinline=1&amp;rel=0" data-titulo="Diego e Victor Hugo"
+                     data-legenda="7 de abril de 2022 · Place 1212. A rádio credita o registro audiovisual a @tutty_films.">Diego e Victor Hugo</a>
+                  <a href="https://www.youtube.com/watch?v=8QhMO-kQNxQ" target="_blank" rel="noopener" aria-controls="backstage-video"
+                     data-incorporar="https://www.youtube-nocookie.com/embed/8QhMO-kQNxQ?playsinline=1&amp;rel=0" data-titulo="Os Travessos no Backstage"
+                     data-legenda="Show registrado pela Studio FM. O vídeo foi publicado em 23 de maio de 2017.">Os Travessos</a>
+                </nav>
+                <a class="backstage__original" data-original href="https://www.youtube.com/watch?v=RNw1zjkSbcE" target="_blank" rel="noopener"
+                   aria-label="Abrir no YouTube — Ana Castela no Backstage de verão">Abrir no YouTube</a>
+              </div>
+              <div class="backstage__video">
+                <iframe id="backstage-video" title="Ana Castela no Backstage de verão — Studio FM" src="https://www.youtube-nocookie.com/embed/RNw1zjkSbcE?playsinline=1&amp;rel=0"
+                        width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div class="backstage__colecoes">
+              <section class="backstage__colecao" data-canal="instagram" aria-labelledby="backstage-artes">
+                <h5 id="backstage-artes">Artes de divulgação</h5>
+                <nav class="backstage__opcoes" aria-label="Escolher arte de divulgação">
+                  <a href="https://www.instagram.com/p/BNWkaT3Dzxt/" target="_blank" rel="noopener" aria-controls="backstage-artes-quadro" aria-current="true"
+                     data-incorporar="https://www.instagram.com/p/BNWkaT3Dzxt/embed/" data-titulo="João Neto e Frederico" data-proporcao="100"
+                     data-legenda="Cartaz do Backstage 2.7 na Patuá Music, em 30 de novembro de 2016, com participação de Alex e Willian.">27 anos</a>
+                  <a href="https://www.instagram.com/p/DW2EFmyDDeT/" target="_blank" rel="noopener" aria-controls="backstage-artes-quadro"
+                     data-incorporar="https://www.instagram.com/p/DW2EFmyDDeT/embed/" data-titulo="Corpo e Alma no Especial Bailão" data-proporcao="125"
+                     data-legenda="Arte do sorteio de convites para o show de 16 de abril de 2026 no Espaço Ser Marisol.">Especial Bailão</a>
+                  <a href="https://www.instagram.com/p/DgQgH2Jy3yp/" target="_blank" rel="noopener" aria-controls="backstage-artes-quadro"
+                     data-incorporar="https://www.instagram.com/p/DgQgH2Jy3yp/embed/" data-titulo="Lucas e Higor nos 37 anos da rádio" data-proporcao="123.5"
+                     data-legenda="Arte de divulgação da edição anunciada para 4 de dezembro de 2026 no Old River Jaraguá.">37 anos</a>
+                </nav>
+                <figure>
+                  <div class="backstage__post">
+                    <iframe id="backstage-artes-quadro" title="João Neto e Frederico — Studio FM" src="https://www.instagram.com/p/BNWkaT3Dzxt/embed/"
+                            width="480" height="688" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                  <figcaption class="backstage__credito">
+                    <div aria-live="polite" aria-atomic="true">
+                      <strong data-nome-ativo>João Neto e Frederico</strong>
+                      <p class="backstage__legenda" data-legenda-ativa>Cartaz do Backstage 2.7 na Patuá Music, em 30 de novembro de 2016, com participação de Alex e Willian.</p>
+                    </div>
+                    <a class="backstage__original" data-original href="https://www.instagram.com/p/BNWkaT3Dzxt/" target="_blank" rel="noopener"
+                       aria-label="Abrir no Instagram — João Neto e Frederico">Abrir no Instagram</a>
+                  </figcaption>
+                </figure>
+              </section>
+              <section class="backstage__colecao" data-canal="instagram" aria-labelledby="backstage-fotos">
+                <h5 id="backstage-fotos">Fotos do Backstage 2.7</h5>
+                <nav class="backstage__opcoes" aria-label="Escolher fotografia do Backstage 2.7">
+                  <a href="https://www.instagram.com/p/BNcxt8jDdAW/" target="_blank" rel="noopener" aria-controls="backstage-fotos-quadro" aria-current="true"
+                     data-incorporar="https://www.instagram.com/p/BNcxt8jDdAW/embed/" data-titulo="Alex e Willian no palco" data-proporcao="100"
+                     data-legenda="A Studio FM publicou a foto da apresentação na noite do Backstage 2.7, em 30 de novembro de 2016.">No palco</a>
+                  <a href="https://www.instagram.com/p/BNfI8vVjbtO/" target="_blank" rel="noopener" aria-controls="backstage-fotos-quadro"
+                     data-incorporar="https://www.instagram.com/p/BNfI8vVjbtO/embed/" data-titulo="O aniversário na Patuá Music" data-proporcao="78.55"
+                     data-legenda="Equipe, bolo e plateia no Backstage de 27 anos. A rádio publicou a fotografia em 1º de dezembro de 2016.">Comemoração</a>
+                  <a href="https://www.instagram.com/p/BNcg3sDDmi-/" target="_blank" rel="noopener" aria-controls="backstage-fotos-quadro"
+                     data-incorporar="https://www.instagram.com/p/BNcg3sDDmi-/embed/" data-titulo="A chegada à Patuá Music" data-proporcao="115.4"
+                     data-legenda="O pórtico da 99,1 na entrada da casa antes do show de 30 de novembro de 2016.">Na entrada</a>
+                </nav>
+                <figure>
+                  <div class="backstage__post">
+                    <iframe id="backstage-fotos-quadro" title="Alex e Willian no palco — Studio FM" src="https://www.instagram.com/p/BNcxt8jDdAW/embed/"
+                            width="480" height="688" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                  <figcaption class="backstage__credito">
+                    <div aria-live="polite" aria-atomic="true">
+                      <strong data-nome-ativo>Alex e Willian no palco</strong>
+                      <p class="backstage__legenda" data-legenda-ativa>A Studio FM publicou a foto da apresentação na noite do Backstage 2.7, em 30 de novembro de 2016.</p>
+                    </div>
+                    <a class="backstage__original" data-original href="https://www.instagram.com/p/BNcxt8jDdAW/" target="_blank" rel="noopener"
+                       aria-label="Abrir no Instagram — Alex e Willian no palco">Abrir no Instagram</a>
+                  </figcaption>
+                </figure>
+              </section>
+            </div>
+            <details class="destaque__mais backstage__edicoes">
+              <summary>Outras edições do Backstage<span class="so-leitor">: Studio FM</span></summary>
+              <ul>
+                <li>2015: Bruninho e Davi, no que a rádio chama de primeiro Backstage; Gabriel Valim.</li>
+                <li>2016: Bruno e Sibilla; Felipe Araújo; João Neto e Frederico, no aniversário da rádio.</li>
+                <li>2017: Os Travessos; Loubet, Gabriel Valim, Nando e Leo e Pedro Felipe, no aniversário.</li>
+                <li>2019: Bruninho e Davi, nos 30 anos da rádio.</li>
+                <li>2022: Diego e Victor Hugo; Hugo e Tiago; As Marcianas; US Agroboy, nos 33 anos.</li>
+                <li>2023: Hungria Hip Hop, nos 34 anos.</li>
+                <li>2024: Júlia e Rafaela.</li>
+                <li>2025: Country Beat, nos 36 anos.</li>
+                <li>2026: Corpo e Alma; Lucas e Higor, nos 37 anos, marcado para 4 de dezembro.</li>
+              </ul>
+            </details>
+            <p class="backstage__fonte">A seleção reúne o acervo da Studio FM. A participação individual de Luciano na produção desses shows aguarda confirmação.</p>
+          </section>
         </article>
     </div>
   </section>
@@ -1340,6 +1489,62 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   redondo.addEventListener('blur', pedir);
   if (document.fonts) document.fonts.ready.then(pedir);
   ver();
+})();
+</script>
+<script>
+(() => {
+  const galeria = document.getElementById('backstage');
+  if (!galeria) return;
+
+  galeria.querySelectorAll('[data-canal]').forEach(grupo => {
+    const escolhas = grupo.querySelector('.backstage__opcoes');
+    const nome = grupo.querySelector('[data-nome-ativo]');
+    const legenda = grupo.querySelector('[data-legenda-ativa]');
+    const original = grupo.querySelector('[data-original]');
+    const origem = grupo.dataset.canal === 'instagram'
+      ? 'https://www.instagram.com' : 'https://www.youtube-nocookie.com';
+
+    escolhas.addEventListener('click', evento => {
+      const link = evento.target.closest('a[data-incorporar]');
+      if (!link || evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      const url = new URL(link.dataset.incorporar);
+      if (url.origin !== origem) return;
+      evento.preventDefault();
+      if (link.getAttribute('aria-current') === 'true') return;
+
+      const atual = grupo.querySelector('iframe');
+      const proximo = atual.cloneNode(false);
+      proximo.removeAttribute('style');
+      proximo.title = link.dataset.titulo + ' — Studio FM';
+      proximo.loading = 'eager';
+      if (link.hasAttribute('data-proporcao')) {
+        proximo.style.setProperty('--altura-midia', link.dataset.proporcao + 'cqw');
+      }
+      proximo.src = url.href;
+      atual.replaceWith(proximo);
+      nome.textContent = link.dataset.titulo;
+      legenda.textContent = link.dataset.legenda;
+      original.href = link.href;
+      original.setAttribute('aria-label', original.textContent.trim() + ' — ' + link.dataset.titulo);
+      escolhas.querySelector('[aria-current="true"]').removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'true');
+    });
+  });
+
+  window.addEventListener('message', evento => {
+    if (evento.origin !== 'https://www.instagram.com') return;
+    const quadros = galeria.querySelectorAll('.backstage__post iframe');
+    const quadro = Array.from(quadros).find(item => item.contentWindow === evento.source);
+    if (!quadro) return;
+    let aviso = evento.data;
+    if (typeof aviso === 'string') {
+      try { aviso = JSON.parse(aviso); } catch { return; }
+    }
+    const altura = aviso?.details?.height;
+    if (aviso?.type === 'MEASURE' && Number.isFinite(altura) && altura >= 200 && altura <= 1800) {
+      quadro.style.height = Math.ceil(altura) + 'px';
+    }
+  });
 })();
 </script>
 </body>
