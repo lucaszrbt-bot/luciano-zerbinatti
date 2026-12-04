@@ -204,12 +204,12 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 }
 .heroi__fatos{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(36px,5vw,72px);border-block:1px solid var(--linha)}
 .heroi__fatos li + li{border-top:1px solid var(--linha)}
-.heroi__fatos a{display:grid;grid-template-columns:6.75rem minmax(0,1fr);align-items:baseline;column-gap:16px;min-height:56px;padding-block:14px;text-decoration:none;font-size:.9375rem;line-height:1.45;color:var(--tinta-2);text-wrap:balance}
+.heroi__fatos a{display:grid;grid-template-columns:7rem minmax(0,1fr);align-items:baseline;column-gap:16px;min-height:56px;padding-block:14px;text-decoration:none;font-size:.9375rem;line-height:1.45;color:var(--tinta-2);text-wrap:balance}
 .heroi__fatos b{font-family:var(--mono);font-weight:500;font-size:.8125rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--azul-texto)}
 .heroi__fatos a span,.presets__nome{text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:var(--linha-forte)}
 @media (hover:hover) and (pointer:fine){.heroi__fatos a:hover span{color:var(--marinho);text-decoration-color:currentColor}}
 @media (min-width:56rem){
-  .heroi__fatos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .heroi__fatos{grid-template-columns:repeat(4,minmax(0,1fr))}
   .heroi__fatos li + li{border-top:0;border-left:1px solid var(--linha)}
   .heroi__fatos a{display:block;height:100%;padding:20px 24px 22px}
   .heroi__fatos li:first-child a{padding-left:0}
@@ -652,10 +652,11 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
       </div>
-      <ul class="heroi__fatos" role="list">
+      <ul id="marcos-da-trajetoria" class="heroi__fatos" role="list" aria-label="Marcos da trajetória">
         <li><a href="#transamerica"><b>1994</b><span class="so-leitor">,</span> <span>Transamérica: designado para a transmissão da Copa do Mundo</span></a></li>
         <li><a href="#rede-catarinense"><b>2007</b><span class="so-leitor">,</span> <span>105 FM: Diretor Artístico/Coml</span></a></li>
         <li><a href="#rede-catarinense"><b>2008 a 2011</b><span class="so-leitor">,</span> <span>Diretor na Rede Catarinense de Rádios</span></a></li>
+        <li><a href="#studio-fm" aria-describedby="studio-fm-fonte"><b>2012 até hoje</b><span class="so-leitor">,</span> <span>Studio FM de Jaraguá do Sul</span></a></li>
       </ul>
     </div>
     <div class="container heroi__dial">
@@ -1158,18 +1159,18 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         </li>
 
         <li class="grade__linha" id="studio-fm" data-ano="2012">
-          <p class="grade__anos" aria-hidden="true">2012<span class="grade__anos-nota">na imprensa até 2023</span></p>
+          <p class="grade__anos" aria-hidden="true">2012<span class="grade__anos-nota">até hoje</span></p>
           <div class="grade__casa">
             <span class="selo selo--studiofm"><img src="assets/logo-studiofm-atual.png" width="500" height="228" alt="" loading="lazy" decoding="async"></span>
             <div>
-              <h3>Studio FM<span class="so-leitor">, 2012, na imprensa até 2023</span></h3>
+              <h3>Studio FM<span class="so-leitor">, de 2012 até hoje</span></h3>
               <p class="grade__cidade">99,1 · Jaraguá do Sul (SC)</p>
             </div>
           </div>
           <div class="grade__feito">
             <p class="grade__funcao">De volta à rádio. A imprensa de 2013 o apresenta como diretor artístico, contratado no ano anterior, e o chama assim até 2023.</p>
             <p>Em maio de 2012, um recado com o nome dele remarcou a reunião artística dos locutores, na preparação da grade nova de junho. Em 2013, a imprensa do setor registrou a troca do pop-rock pelo popular, com nova grade, plástica e vinhetas cantadas, e noticiou o sorteio de uma promoção da rádio cujo prêmio previa uma viagem a Barcelona para um pai e o filho, com uma partida do time.</p>
-            <p class="grade__fonte">Fontes: um recado de maio de 2012 e imprensa de 2013 a 2023.</p>
+            <p class="grade__fonte" id="studio-fm-fonte">O recado é de maio de 2012, e as reportagens são de 2013 a 2023. Em dezembro de 2026, a família informou que Luciano continua na Studio FM.</p>
           </div>
         </li>
 
