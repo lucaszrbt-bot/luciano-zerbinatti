@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luciano Zerbinatti · Consultoria para rádios</title>
-<meta name="description" content="Luciano Zerbinatti apresenta sua consultoria para rádios nas áreas artística, de marketing e comercial. Entre em contato pelo WhatsApp.">
+<meta name="description" content="Consultoria para rádios nas frentes artística, de marketing e comercial. Luciano Zerbinatti trabalhou na Transamérica e foi coordenador e diretor de rádio em Santa Catarina.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Luciano Zerbinatti · Consultoria para rádios">
 <meta property="og:title" content="Luciano Zerbinatti · Consultoria para rádios">
-<meta property="og:description" content="Luciano Zerbinatti apresenta sua consultoria para rádios nas áreas artística, de marketing e comercial. Entre em contato pelo WhatsApp.">
+<meta property="og:description" content="Consultoria para rádios nas frentes artística, de marketing e comercial. Luciano Zerbinatti trabalhou na Transamérica e foi coordenador e diretor de rádio em Santa Catarina.">
 <meta property="og:url" content="https://lucaszrbt-bot.github.io/luciano-zerbinatti/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://lucaszrbt-bot.github.io/luciano-zerbinatti/">
@@ -55,7 +55,7 @@
   --dur-press:140ms;
   --calha:20px;
   --cabecalho-h:60px;
-
+  --faixa-h:76px;
 }
 @media (min-width:48rem){:root{--calha:32px;--cabecalho-h:72px}}
 @media (min-width:72rem){:root{--calha:48px}}
@@ -148,7 +148,7 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .nav-secoes{position:sticky;top:var(--cabecalho-h);z-index:11}
   html.desce .nav-secoes:not(:focus-within){transform:translateY(-100%)}
   html{scroll-padding-top:calc(var(--cabecalho-h) + var(--secoes-h) + 16px)}
-
+  html:not(.desce) .radios__dial--fixa,html:has(.nav-secoes:focus-within) .radios__dial--fixa{top:calc(var(--cabecalho-h) + var(--secoes-h) - 1px)}
 }
 @media (prefers-reduced-motion:no-preference){.nav-secoes{transition:transform 200ms var(--ease-out)}}
 .nav-secoes ul{scroll-padding-inline:48px}
@@ -179,23 +179,50 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .heroi__acoes{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 28px}
   .heroi__acoes .botao{width:auto;justify-content:center}
 }
+.heroi__foto{max-width:30rem;margin-bottom:clamp(28px,4vw,40px)}
+.heroi__foto img{width:100%;aspect-ratio:1 / 1;object-fit:cover;object-position:50% 21%;border-radius:16px;background:var(--marinho)}
 @media (min-width:62rem){
-  .heroi__texto{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:end}
-  .heroi__frase{font-size:clamp(3rem,5vw + .4rem,5.15rem)}
-  .heroi__lado{margin-top:0;padding-bottom:3px}
-  .heroi__acoes{flex-direction:column;align-items:flex-start;gap:8px}
+  .heroi__grade{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-areas:"texto foto" "fatos fatos";column-gap:clamp(40px,4.5vw,72px)}
+  .heroi__texto{grid-area:texto;align-self:center}
+  .heroi__foto{grid-area:foto;max-width:none;margin-bottom:0}
+  .heroi__foto img{aspect-ratio:4 / 5}
+  .heroi__fatos{grid-area:fatos}
+  .heroi__frase{font-size:clamp(2.375rem,3.2vw + .75rem,4.25rem)}
 }
+.heroi__fatos{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(36px,5vw,72px);border-block:1px solid var(--linha)}
+.heroi__fatos li + li{border-top:1px solid var(--linha)}
+.heroi__fatos a{display:grid;grid-template-columns:6.75rem minmax(0,1fr);align-items:baseline;column-gap:16px;min-height:56px;padding-block:14px;text-decoration:none;font-size:.9375rem;line-height:1.45;color:var(--tinta-2);text-wrap:balance}
+.heroi__fatos b{font-family:var(--mono);font-weight:500;font-size:.8125rem;line-height:1.5;letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--azul-texto)}
+.heroi__fatos a span,.presets__nome{text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:var(--linha-forte)}
+@media (hover:hover) and (pointer:fine){.heroi__fatos a:hover span{color:var(--marinho);text-decoration-color:currentColor}}
+@media (min-width:56rem){
+  .heroi__fatos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .heroi__fatos li + li{border-top:0;border-left:1px solid var(--linha)}
+  .heroi__fatos a{display:block;height:100%;padding:20px 24px 22px}
+  .heroi__fatos li:first-child a{padding-left:0}
+  .heroi__fatos b{display:block;margin-bottom:6px}
+}
+
 .dial{position:relative;height:60px;overflow-x:clip}
 .dial__trilho{position:absolute;inset:0 6px}
+.dial__ano{
+  position:absolute;top:0;left:calc((var(--ano) - 1984.5) / 42 * 100%);transform:translateX(-50%);
+  font-family:var(--mono);font-weight:500;font-size:.75rem;line-height:1;
+  letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--tinta-2);
+}
+.dial__ano:first-of-type{left:0;transform:none}
+.dial__ano:last-of-type{left:auto;right:0;transform:none}
+.dial__ano--menor{display:none}
+@media (min-width:48rem){.dial__ano--menor{display:block}}
 .dial__ticks{position:absolute;left:0;bottom:0;width:100%;height:28px;color:var(--linha-forte)}
 .dial__curso{position:absolute;top:0;bottom:0;left:calc(.5 / 42 * 100%);width:calc(41 / 42 * 100%);pointer-events:none}
 .dial__agulha{position:absolute;inset:0;transform:translateX(100%)}
 .dial__agulha::before{content:"";position:absolute;top:18px;bottom:0;left:-1px;width:2px;border-radius:1px;background:var(--azul)}
 .dial__agulha::after{content:"";position:absolute;top:14px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--azul)}
-.dial--abertura{height:38px}
-.dial--abertura .dial__ticks{height:28px}
-.dial--abertura .dial__agulha::before{top:4px}
-.dial--abertura .dial__agulha::after{top:0}
+.dial--abertura{height:76px}
+.dial--abertura .dial__ticks{height:40px}
+.dial--abertura .dial__agulha::before{top:22px}
+.dial--abertura .dial__agulha::after{top:18px}
 @keyframes sintonizar{from{transform:translateX(0)}to{transform:translateX(100%)}}
 @keyframes aparecer{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:no-preference){
@@ -206,8 +233,48 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
   .dial--abertura .dial__agulha{animation:aparecer 400ms ease-out both}
 }
 .heroi__dial{margin-top:clamp(36px,5vw,64px)}
-@media (min-width:62rem) and (max-height:56rem){.heroi{padding-top:40px}.heroi__dial{margin-top:28px}}
+@media (min-width:62rem) and (max-height:56rem){.heroi{padding-top:40px}.heroi__fatos{margin-top:40px}.heroi__dial{margin-top:28px}}
 .dial__legenda{margin-top:12px;font-size:.9375rem;line-height:1.45;color:var(--tinta-2)}
+
+.selo{
+  position:relative;display:grid;place-items:center;aspect-ratio:3 / 2;overflow:hidden;border-radius:14px;
+  background:linear-gradient(135deg,var(--m1,var(--selo-1)) 0%,var(--m1,var(--selo-1)) var(--corte,0%),var(--m2,var(--selo-2)) 100%);
+}
+.selo img{width:auto;height:auto;max-width:calc(70% * var(--e,1));max-height:calc(62% * var(--e,1));object-fit:contain}
+.selo--epoca img{position:absolute;inset:17% 13%;width:74%;height:66%;max-width:none;max-height:none;padding:4% 6%;object-fit:contain;background:var(--placa);border-radius:10px}
+.selo--placa-alta img{position:absolute;inset:8% 0;margin:0 auto;width:auto;height:84%;max-width:none;max-height:none;padding:4px;background:var(--placa);border-radius:6px}
+.selo--nome{padding:6px 8px;color:#FFFFFF;text-align:center}
+.selo__nome{font-weight:700;font-size:clamp(.8125rem,1.1vw,1.125rem);line-height:1.05;letter-spacing:-.02em}
+.selo__nome small{display:block;margin-top:.4em;font-family:var(--mono);font-weight:500;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:rgb(255 255 255 / .8)}
+.selo--transamerica{--m1:#F5141E;--m2:#9B0A10}
+.selo--nativa{--m1:#523588;--m2:#27AF9C;--e:1.24}
+.selo--difusora{--m1:#1F1F1F;--m2:#4A3A0C;--e:1.24}
+.selo--studiofm{--m1:#AE0917;--m2:#460202;--e:1.1}
+.selo--105fm{--m1:#494E99;--m2:#EB4245;--e:1.22}
+.selo--radio102{--m1:#268FCD;--m2:#A5CB47;--corte:68%;--e:1.3}
+.selo--cidade1037{--m1:#F58634;--m2:#F55F2C;--e:1.16}
+.selo--cidade907{--m1:#ED3237;--m2:#B22629;--e:1.16}
+.selo--jovempan{--m1:#DE1F26;--m2:#C10007;--e:.86}
+.selo--montecarlo{--m1:#373435;--m2:#CF464B;--e:1.3}
+.selo--rcr{--m1:#4585E8;--m2:#3667B8}
+.selo--bandfm{--m1:#F36F21;--m2:#71BF44}
+.selo--cidade911{--m1:#F58634;--m2:#F55F2C}
+.selo--cidadesp{--m1:#FDF202;--m2:#F80100;--e:1.12}
+.selo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.presets{margin-top:clamp(28px,4vw,48px)}
+.presets .rotulo{margin-bottom:14px}
+.presets__lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+.presets__lista a{display:grid;align-content:start;gap:8px;min-height:44px;text-decoration:none}
+.presets__lista .selo{transition:transform var(--dur-press) var(--ease-out)}
+.presets__lista a:active .selo{transform:scale(.97)}
+.presets__lista .selo{box-shadow:inset 0 0 0 1px rgb(29 53 87 / .1)}
+.presets__nome{font-weight:500;font-size:.8125rem;line-height:1.3;color:var(--tinta-2);text-wrap:balance}
+@media (hover:hover) and (pointer:fine){.presets__lista a:hover .presets__nome{color:var(--marinho);text-decoration-color:currentColor}}
+@media (max-width:22.49rem){.presets__nome{font-size:.75rem}}
+@media (min-width:26rem){.presets__lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:48rem){.presets__lista{gap:20px 16px}.presets__nome{font-size:.875rem}}
+@media (min-width:62rem){.presets__lista{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}}
 
 .como{padding-top:clamp(56px,7vw,104px);border-top:1px solid var(--linha)}
 .como__grade{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
@@ -279,6 +346,132 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 .exemplos li + li{border-top:1px solid var(--linha)}
 .fala .exemplos + p{margin-top:1em}
 
+.cases{padding-block:clamp(64px,9vw,128px)}
+.cases__topo p{margin-top:16px;font-size:1.125rem;line-height:1.55;color:var(--tinta-2);max-width:60ch;text-wrap:pretty}
+.cases__grade{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:clamp(32px,4vw,56px)}
+@media (min-width:48rem){.cases__grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:72rem){.cases__grade{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.case{display:flex;flex-direction:column;overflow:hidden;background:var(--cartao);border:1px solid var(--linha);border-radius:16px}
+.case__figura{order:-1}
+.case__capa{position:relative;display:grid;aspect-ratio:16 / 10;overflow:hidden;background:var(--papel-2)}
+.case__capa > img{width:100%;height:100%;object-fit:cover}
+#case-promocoes .case__capa > img{object-position:top}
+.case__capa--contida{background:var(--placa);border-bottom:1px solid var(--linha)}
+.case__capa--contida > img{position:static;place-self:center;width:auto;height:auto;max-width:min(100% - 32px,244px);max-height:calc(100% - 32px);padding:0}
+@media (max-width:47.99rem){.case__capa--contida{aspect-ratio:auto;height:11.5rem}}
+@media (min-width:36rem) and (max-width:47.99rem){.case__capa--selos{aspect-ratio:5 / 2}.case__resumo{max-width:65ch}}
+.case__capa--selos{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.case__capa--selos .selo{aspect-ratio:auto;height:100%;border-radius:0}
+.case__capa--selos .selo img{max-width:calc(74% * var(--e,1));max-height:calc(46% * var(--e,1))}
+.case__capa--selos .selo:only-child img{max-width:calc(56% * var(--e,1));max-height:calc(52% * var(--e,1))}
+.case__legenda{padding:12px 20px 0;font-size:.8125rem;line-height:1.5;color:var(--tinta-2);text-wrap:pretty}
+.case__legenda a{color:var(--marinho)}
+.case__corpo{display:flex;flex-direction:column;flex:1;gap:12px;padding:20px 20px 24px}
+.frentes-tags{display:flex;flex-wrap:wrap;order:-1}
+.frentes-tags span:not(.so-leitor){font-family:var(--mono);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-texto)}
+.frentes-tags span:not(.so-leitor) ~ span:not(.so-leitor)::before{content:"·";content:"·" / "";margin-inline:.5em;color:var(--linha-forte)}
+.case h3{font-weight:700;font-size:1.5rem;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+.case__papel{font-size:.9375rem;line-height:1.45;font-weight:600;text-wrap:balance}
+.case__linha{font-size:.9375rem;line-height:1.45;color:var(--tinta-2)}
+.case__papel + .case__linha{margin-top:-8px}
+.case__fonte{padding-block:12px;border-block:1px solid var(--linha);font-size:.9375rem;line-height:1.5;font-weight:400;color:var(--tinta-2);text-wrap:pretty}
+.case__resumo{font-size:1rem;line-height:1.6;color:var(--tinta);text-wrap:pretty}
+.case__mais{margin-top:auto;border-top:1px solid var(--linha);padding-top:8px}
+.case__mais summary,.destaque__mais summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;font-weight:600;list-style:none}
+.case__mais summary::-webkit-details-marker,.destaque__mais summary::-webkit-details-marker{display:none}
+.case__mais summary::after,.destaque__mais summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform 200ms var(--ease-out)}
+.case__mais[open] summary::after,.destaque__mais[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.case__mais summary::after,.destaque__mais summary::after{transition:none}}
+.case__mais ul{display:grid;gap:8px;margin:4px 0 8px;padding-left:18px;list-style:disc}
+.case__mais li{font-size:.9375rem;line-height:1.5;color:var(--tinta-2);text-wrap:pretty}
+@media (hover:hover) and (pointer:fine){.case__mais summary:hover,.destaque__mais summary:hover{color:var(--azul-texto)}}
+.nav a:active,.nav-secoes a:active,.heroi__fatos a:active span,.case__mais summary:active,.destaque__mais summary:active{color:var(--azul-texto)}
+.marca:active,.numero__fonte a:active,.case__legenda a:active,.case__destaque a:active{opacity:.85}
+@media (hover:hover) and (pointer:fine){.numero__fonte a:hover,.case__legenda a:hover,.case__destaque a:hover{text-decoration-thickness:3px}}
+
+.case__destaque{margin:4px -20px;padding:22px 20px 10px;background:var(--fundo-azul)}
+.case__destaque-rotulo{font-family:var(--mono);font-weight:500;font-size:.75rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--azul-texto)}
+.case__destaque h4{margin-top:8px;font-weight:700;font-size:clamp(1.5rem,1.1rem + 1.2vw,1.875rem);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.case__destaque-data{margin-top:6px;font-weight:600;font-size:.9375rem;line-height:1.45}
+.case__destaque-texto{margin-top:10px;font-size:1rem;line-height:1.55;text-wrap:pretty}
+.case__destaque-fonte{margin-top:10px;font-size:.875rem;line-height:1.5;color:var(--tinta-2);text-wrap:pretty}
+.case__destaque a{color:var(--marinho);text-decoration:underline}
+.destaque__mais{margin-top:12px;border-top:1px solid color-mix(in srgb,var(--marinho) 16%,transparent)}
+.destaque__mais ul{display:grid;gap:6px;margin:4px 0 12px;padding-left:18px;list-style:disc}
+.destaque__mais li{font-size:.9375rem;line-height:1.5;text-wrap:pretty}
+
+@media (min-width:72rem){
+  .case{grid-column:span 2}
+  .case:nth-child(4):nth-last-child(3),.case:nth-child(5):nth-last-child(2){grid-column:span 3}
+  @supports (grid-template-rows:subgrid){
+    .cases__grade > .case:not(.case--destaque){display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+  }
+}
+@media (min-width:48rem) and (max-width:71.99rem){
+  .case:nth-child(5):nth-last-child(2){grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .case:nth-child(5):nth-last-child(2) .case__figura{display:flex;flex-direction:column}
+  .case:nth-child(5):nth-last-child(2) .case__capa{flex:1 1 0;height:0;min-height:15rem;aspect-ratio:auto}
+  .case:nth-child(5):nth-last-child(2) .case__capa--selos .selo img{max-width:min(calc(74% * var(--e,1)),9.5rem)}
+  .case:nth-child(5):nth-last-child(2) .case__capa--selos{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr)}
+  .case:nth-child(5):nth-last-child(2) .case__legenda{padding-bottom:16px}
+}
+.case--destaque{--pc:20px}
+@media (min-width:48rem){
+  .cases__grade > .case--destaque{grid-column:1 / -1}
+  .case--destaque .case__capa{aspect-ratio:4 / 1}
+  .case--destaque .case__legenda{padding-inline:var(--pc) calc(50% + var(--pc));background:linear-gradient(90deg,transparent 50%,var(--fundo-azul) 50%)}
+  .case--destaque .case__corpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(11,auto) 1fr;gap:0 calc(2 * var(--pc));padding:8px var(--pc) 24px}
+  .case--destaque .case__corpo > *{grid-column:1;margin-top:12px}
+  .case--destaque .case__corpo > .case__linha{margin-top:4px}
+  .case--destaque .case__corpo > .case__destaque{grid-column:2;grid-row:1 / -1;margin:-8px calc(-1 * var(--pc)) -24px;padding:20px var(--pc) 16px}
+}
+@media (min-width:72rem){
+  .case--destaque{--pc:32px}
+  .case--destaque .case__capa{aspect-ratio:6 / 1}
+}
+
+.radios{padding-block:clamp(64px,9vw,128px) clamp(32px,5vw,72px);border-top:1px solid var(--linha)}
+.radios__topo p{margin-top:16px;font-size:1.125rem;line-height:1.55;color:var(--tinta-2);max-width:56ch;text-wrap:pretty}
+.radios__dial{margin-top:32px;padding-block:10px 12px;background:var(--papel);border-block:1px solid var(--linha)}
+.radios__dial .dial{height:52px}
+.radios__dial--fixa{position:sticky;top:var(--cabecalho-h);z-index:10}
+.grade__linha{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-block:28px;border-bottom:1px solid var(--linha);scroll-margin-top:0}
+.radios--fixa .grade__linha{scroll-margin-top:var(--faixa-h)}
+@media (max-height:30rem){.radios__dial--fixa{position:static}.radios--fixa .grade__linha{scroll-margin-top:0}}
+@media (max-height:20rem){.cabecalho{position:static}html{scroll-padding-top:16px}}
+.grade__linha:last-child{border-bottom:0}
+.grade__anos{font-family:var(--mono);font-weight:500;font-size:.8125rem;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--azul-texto)}
+.grade__anos-nota{display:block;margin-top:4px;font-size:.75rem;letter-spacing:.04em;color:var(--tinta-2)}
+.grade__casa{display:flex;align-items:flex-start;gap:16px}
+.grade__casa .selo{flex:none;width:6rem}
+.grade__casa .selo__nome{font-size:.875rem}
+.grade__casa h3{font-weight:700;font-size:clamp(1.375rem,1vw + 1.1rem,1.75rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.grade__cidade{margin-top:6px;font-size:.9375rem;line-height:1.45;color:var(--tinta-2);text-wrap:pretty}
+.grade__funcao{font-weight:600;font-size:1.0625rem;line-height:1.45}
+.grade__fonte{font-size:.9375rem;line-height:1.5;color:var(--tinta-2)}
+.grade__feito p + p{margin-top:8px}
+.grade__feito p{max-width:62ch;text-wrap:pretty}
+@media (min-width:48rem){.grade__casa .selo{width:7rem}}
+@media (min-width:62rem){
+  .grade__linha{grid-template-columns:8.5rem minmax(0,5fr) minmax(0,7fr);gap:32px;padding-block:36px}
+}
+@media (min-width:62rem) and (min-height:30.01rem){
+  .grade__anos,.grade__casa{position:sticky;top:calc(var(--cabecalho-h) + var(--faixa-h) + 20px);align-self:start}
+}
+.dial--sintonia .dial__agulha{transition:transform 520ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.dial--sintonia .dial__agulha{transition:none}}
+.dial--rolagem:not(.dial--sintonia) .dial__agulha{display:none}
+.grade--sintonia .grade__anos{color:var(--tinta-2);transition:color 150ms ease}
+.grade--sintonia .grade__linha--no-ar .grade__anos{color:var(--azul-texto)}
+.grade__docs{margin-top:10px;font-size:.9375rem;line-height:1.5;color:var(--tinta-2)}
+.grade__cargos{display:grid;gap:8px;margin-top:10px}
+.grade__cargos li{display:grid;grid-template-columns:5.75rem minmax(0,1fr);gap:12px;font-size:1rem;line-height:1.45}
+.grade__cargos li > span{text-wrap:balance}
+.grade__cargos b{font-family:var(--mono);font-weight:500;font-size:.8125rem;line-height:1.65;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.grade__cargos-n{display:block;font-size:.875rem;color:var(--tinta-2)}
+.logos-legenda{margin-top:20px;font-size:.9375rem;line-height:1.5;color:var(--tinta-2);max-width:62ch}
+.selos-linha{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:10px;margin-block:12px 20px;max-width:36rem}
+
 .objetivo{background:var(--fundo-salmao);padding-block:clamp(48px,7vw,104px)}
 .objetivo__grade{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding:clamp(24px,5vw,72px);background:var(--cartao);border:1px solid var(--linha);border-radius:16px}
 .objetivo__frase{font-weight:600;font-size:clamp(1.75rem,3vw + .9rem,3.5rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance;max-width:22ch}
@@ -289,15 +482,24 @@ h1,h2,h3,h4,.titulo-sistema,.como__resposta,.numero__valor,.licao__frase,.objeti
 
 .quem{padding-block:clamp(64px,9vw,128px)}
 .quem__grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.quem__foto img{width:100%;aspect-ratio:1200 / 911;object-fit:cover;border-radius:16px;background:var(--papel-2)}
+.quem__legenda{margin-top:10px;font-family:var(--mono);font-size:.75rem;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
 .filosofia{display:block;margin-top:24px;font-weight:600;font-size:clamp(1.5rem,1.8vw + 1.1rem,2.5rem);line-height:1.15;letter-spacing:-.025em;text-wrap:balance;max-width:22ch}
 @media (min-width:62rem){
-  .quem__grade{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:72px;align-items:start}
+  .quem__grade{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"titulo foto" "texto foto";grid-template-rows:auto 1fr;column-gap:72px;row-gap:28px;align-items:start}
+  .quem__grade > .titulo-sistema{grid-area:titulo}
+  .quem__foto{grid-area:foto}
+  .quem__texto{grid-area:texto}
 }
 
 .final{padding-block:clamp(72px,10vw,152px) clamp(56px,7vw,96px);background:var(--fundo-azul);border-top:1px solid var(--linha)}
 .final__frase{font-weight:700;font-size:clamp(2.25rem,5vw + .6rem,5rem);line-height:1.05;letter-spacing:-.035em;text-wrap:balance;max-width:16ch}
 .contato{margin-top:clamp(32px,4vw,48px)}
 .contato .botao{width:100%;max-width:28rem;justify-content:space-between;text-align:left}
+.contato__email{margin-top:20px;font-size:1.0625rem;line-height:1.5}
+.contato__email a{color:var(--marinho);font-weight:600;text-decoration-color:var(--azul);overflow-wrap:anywhere}
+@media (hover:hover) and (pointer:fine){.contato__email a:hover{text-decoration-thickness:3px}}
+.contato__email a:active{opacity:.85}
 .despedida{margin-top:clamp(48px,7vw,88px);font-weight:500;font-size:clamp(1.375rem,1.2vw + 1.1rem,2rem);line-height:1.3;letter-spacing:-.015em}
 .whatsapp{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25D366;color:#FFFFFF;box-shadow:0 8px 24px var(--sombra);touch-action:manipulation;transition:background-color 160ms ease,transform var(--dur-press) var(--ease-out),opacity 180ms var(--ease-out),visibility 0s linear 0s}
 .whatsapp svg{width:32px;height:32px}
@@ -316,7 +518,7 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media (max-width:61.99rem){.rodape{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media (min-width:62rem){.rodape .container{padding-right:72px}}
 .sem-quebra{white-space:nowrap}
-@media (forced-colors:active){.botao,.whatsapp{border:2px solid ButtonText}}
+@media (forced-colors:active){.selo{forced-color-adjust:none}.botao,.whatsapp{border:2px solid ButtonText}}
 </style>
 <script type="application/ld+json">
 {
@@ -394,12 +596,13 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </a>
     <nav class="nav" aria-label="Seções da página">
       <a href="#como">Como</a>
-      <a href="#trajetoria">Trajetória</a>
       <a href="#frentes">As três frentes</a>
+      <a href="#cases">O trabalho nas rádios</a>
+      <a href="#radios">Trajetória</a>
       <a href="#quem">Quem sou eu</a>
     </nav>
     <div class="cabecalho__fim">
-      <a class="botao botao--compacto" href="https://wa.me/5547999712607?text=Ol%C3%A1%2C%20Luciano%21%20Vim%20pelo%20seu%20site%20e%20quero%20bater%20um%20papo%20sobre%20a%20minha%20r%C3%A1dio." target="_blank" rel="noopener">Vamos bater um papo<span class="so-leitor">, abre o WhatsApp</span></a>
+      <a class="botao botao--compacto" href="#conversa" data-mensagem="Olá, Luciano! Vim pelo seu site e quero bater um papo sobre a minha rádio.">Vamos bater um papo</a>
     </div>
   </div>
 </header>
@@ -407,8 +610,9 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <div class="container">
     <ul role="list">
       <li><a href="#como">Como</a></li>
-      <li><a href="#trajetoria">Trajetória</a></li>
       <li><a href="#frentes">As três frentes</a></li>
+      <li><a href="#cases">O trabalho nas rádios</a></li>
+      <li><a href="#radios">Trajetória</a></li>
       <li><a href="#quem">Quem sou eu</a></li>
     </ul>
   </div>
@@ -418,7 +622,9 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
   <section class="heroi" aria-labelledby="titulo">
     <div class="container heroi__grade">
-
+      <div class="heroi__foto">
+        <img src="assets/foto-luciano-2026-12-03.webp" srcset="assets/foto-luciano-2026-12-03-640.webp 640w, assets/foto-luciano-2026-12-03-800.webp 800w, assets/foto-luciano-2026-12-03.webp 941w" sizes="(min-width: 62rem) 30vw, (min-width: 32.5rem) 30rem, calc(100vw - 40px)" width="941" height="1176" alt="Luciano Zerbinatti num estúdio, ao microfone." fetchpriority="high" decoding="async">
+      </div>
       <div class="heroi__texto">
         <h1 id="titulo">
           <span class="heroi__eu" data-fala>Eu sou Luciano Zerbinatti,</span>
@@ -427,7 +633,7 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <div class="heroi__lado">
           <p class="heroi__sub" data-fala>Tenho certeza que posso te ajudar a melhorar o desempenho da sua emissora.</p>
           <div class="heroi__acoes">
-            <a class="botao" href="https://wa.me/5547999712607?text=Ol%C3%A1%2C%20Luciano%21%20Li%20a%20sua%20apresenta%C3%A7%C3%A3o%20e%20quero%20saber%20como%20a%20consultoria%20funciona%20para%20a%20minha%20r%C3%A1dio." target="_blank" rel="noopener">Vamos bater um papo<span class="so-leitor">, abre o WhatsApp</span></a>
+            <a class="botao" href="#conversa" data-mensagem="Olá, Luciano! Li a sua apresentação e quero saber como a consultoria funciona para a minha rádio.">Vamos bater um papo</a>
             <a class="elo-como" href="#como">
               <span data-fala>Você deve estar se perguntando, como?</span><span class="so-leitor"> Ir para a resposta.</span>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -435,17 +641,42 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
           </div>
         </div>
       </div>
-
+      <ul class="heroi__fatos" role="list">
+        <li><a href="#transamerica"><b>1994</b><span class="so-leitor">,</span> <span>Transamérica: designado para a transmissão da Copa do Mundo</span></a></li>
+        <li><a href="#rede-catarinense"><b>2007</b><span class="so-leitor">,</span> <span>105 FM: Diretor Artístico/Coml</span></a></li>
+        <li><a href="#rede-catarinense"><b>2008 a 2011</b><span class="so-leitor">,</span> <span>Diretor na rede de rádios de Criciúma</span></a></li>
+      </ul>
     </div>
     <div class="container heroi__dial">
       <div class="dial dial--abertura" aria-hidden="true">
         <div class="dial__trilho">
-
+          <span class="dial__ano" style="--ano:1985">1985</span>
+          <span class="dial__ano dial__ano--menor" style="--ano:1990">1990</span>
+          <span class="dial__ano" style="--ano:1995">1995</span>
+          <span class="dial__ano dial__ano--menor" style="--ano:2000">2000</span>
+          <span class="dial__ano" style="--ano:2005">2005</span>
+          <span class="dial__ano dial__ano--menor" style="--ano:2010">2010</span>
+          <span class="dial__ano" style="--ano:2015">2015</span>
+          <span class="dial__ano dial__ano--menor" style="--ano:2020">2020</span>
+          <span class="dial__ano" style="--ano:2026">2026</span>
           <svg class="dial__ticks" preserveAspectRatio="none"><use href="#escala" width="100%" height="100%"/></svg>
           <div class="dial__curso"><div class="dial__agulha"></div></div>
         </div>
       </div>
-
+      <p class="dial__legenda">Mais de 40 anos trabalhando e vivenciando o rádio, nas palavras dele.</p>
+      <div class="presets">
+        <p class="rotulo" id="rotulo-presets">Rádios da trajetória</p>
+        <ul class="presets__lista" role="list" aria-labelledby="rotulo-presets">
+          <li><a href="#transamerica"><span class="selo selo--transamerica selo--placa-alta"><img src="assets/logo-transamerica-fm-1001.webp" width="1231" height="2000" alt="" loading="lazy" decoding="async"></span><span class="presets__nome">Transamérica</span></a></li>
+          <li><a href="#nativa"><span class="selo selo--nativa"><img src="assets/logo-nativa-atual-provisoria.png" width="1140" height="361" alt="" loading="lazy" decoding="async"></span><span class="presets__nome">Nativa</span></a></li>
+          <li><a href="#difusora"><span class="selo selo--difusora"><img src="assets/logo-difusora-atual.png" width="1446" height="485" alt="" loading="lazy" decoding="async"></span><span class="presets__nome">Difusora</span></a></li>
+          <li><a href="#cidade-sao-paulo"><span class="selo selo--cidadesp"><img src="assets/logo-radio-cidade-sp-969.webp" width="1752" height="897" alt="" loading="lazy" decoding="async"></span><span class="presets__nome">Cidade SP</span></a></li>
+          <li><a href="#radio-105-fm"><span class="selo selo--105fm"><img src="assets/logo-105fm-atual-branca.png" width="500" height="382" alt="" loading="lazy" decoding="async"></span><span class="presets__nome">105 FM</span></a></li>
+          <li><a href="#cidade-tubarao"><span class="selo selo--cidade1037"><img src="assets/logo-cidadefm-1037-atual-branca.png" width="1080" height="825" alt="" loading="lazy" decoding="async"></span><span class="presets__nome">Cidade Tubarão</span></a></li>
+          <li><a href="#studio-fm-2003"><span class="selo selo--studiofm"><img src="assets/logo-studiofm-atual.png" width="500" height="228" alt="" loading="lazy" decoding="async"></span><span class="presets__nome">Studio FM</span></a></li>
+          <li><a href="#rede-catarinense"><span class="selo selo--epoca selo--rcr"><img src="assets/logo-rcr-2011.jpg" width="656" height="246" alt="" loading="lazy" decoding="async"></span><span class="presets__nome">Rede de Criciúma</span></a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -455,29 +686,33 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <p class="como__resposta" data-fala>Certo! Seria a primeira pergunta que eu faria, também…</p>
       <p class="como__texto" data-fala>Vamos lá, na minha trajetória de mais de 40 anos trabalhando e vivenciando o rádio, eu desenvolvi diversas estratégias para otimizar, alavancar e fundamentalmente tornar a emissora de rádio mais lucrativa.</p>
 
-      <h3 class="rotulo" id="trajetoria">A trajetória em números</h3>
+      <h3 class="rotulo">A trajetória em números</h3>
       <ul class="numeros" role="list">
         <li class="numero">
           <span class="numero__valor">+40 <span class="numero__unidade">anos</span></span>
-          <span class="numero__rotulo">de trabalho no rádio, segundo Luciano.</span>
+          <span class="numero__rotulo">trabalhando e vivenciando o rádio, nas palavras dele</span>
+          <span class="numero__fonte">Fonte: o texto de apresentação dele, acima.</span>
         </li>
         <li class="numero">
           <span class="numero__valor">31 <span class="numero__unidade">emissoras</span></span>
-          <span class="numero__rotulo">transmitiam o Fuzuê, programa de humor da Transamérica. Luciano era um dos três produtores.</span>
-          <span class="numero__fonte">Reportagem “Fuzuê nas ondas do rádio”, do Zap!</span>
+          <span class="numero__rotulo">da Rede Transamérica levavam ao ar o Fuzuê, programa de humor de que ele era um dos produtores</span>
+          <span class="numero__fonte">Fonte: reportagem “Fuzuê nas ondas do rádio”, do Zap! (o recorte não traz o nome do jornal nem a data).</span>
         </li>
-
+        <li class="numero">
+          <span class="numero__valor">24 <span class="numero__unidade">documentos</span></span>
+          <span class="numero__rotulo">da época com o nome e o cargo dele, de coordenador a diretor</span>
+          <span class="numero__fonte">Fonte: 23 documentos e imagens da época e uma matéria de jornal, com nome e cargo impressos. <a href="#studio-fm-2003">Veja os cargos na trajetória</a>.</span>
+        </li>
         <li class="numero">
           <span class="numero__valor">1994</span>
-          <span class="numero__rotulo">Ano em que a Transamérica designou Luciano para a transmissão da Copa do Mundo nos Estados Unidos.</span>
-          <span class="numero__fonte">Carta da emissora ao consulado, de 20 de abril de 1994.</span>
+          <span class="numero__rotulo">Copa do Mundo: designado pela Transamérica para a transmissão</span>
+          <span class="numero__fonte">Fonte: carta da rádio ao consulado dos Estados Unidos.</span>
         </li>
-        <li class="numero">
-          <span class="numero__valor">2011</span>
-          <span class="numero__rotulo">Diretor de programação da Rede Catarinense de Rádios, no sul de Santa Catarina.</span>
-          <span class="numero__fonte"><a href="https://tudoradio.com/noticias/ver/5692-sul-catarinense-tem-nova-radio-controla-pela-rcr">Tudo Rádio, 22 de junho de 2011.</a></span>
+        <li class="numero numero--largo">
+          <span class="numero__valor">SC e SP</span>
+          <span class="numero__rotulo numero__citacao">“<span data-fala-mensagem>A minha grande experiência é vivenciar diversos mercados (cidades) em SC e SP.</span>”</span>
+          <span class="numero__fonte">Fonte: o próprio Luciano. As cidades e as rádios, cada uma com a sua fonte, estão na <a href="#radios">trajetória</a>.</span>
         </li>
-
       </ul>
 
     </div>
@@ -560,13 +795,384 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </div>
   </section>
 
+  <section id="cases" class="cases" aria-labelledby="h-cases">
+    <div class="container cases__topo">
+      <h2 id="h-cases" class="titulo-sistema"><span class="leve">O trabalho</span> nas rádios</h2>
+      <p>Seis cases do trabalho dele como coordenador e diretor de rádio, dos anos 2000 a 2012, montados com documentos da época. Em cada um, o que ele fez e o que o material mostra. Cada cartão separa o que tem o nome dele do que é material das rádios.</p>
+    </div>
+    <div class="container cases__grade">
+        <article class="case" id="case-programacao" aria-labelledby="case-programacao-t">
+          <div class="case__corpo">
+            <h3 id="case-programacao-t">Um método para a programação musical</h3>
+            <p class="frentes-tags"><span class="so-leitor">Frente: </span><span>Artístico</span></p>
+            <p class="case__papel">Coordenador e diretor na rede de Criciúma</p>
+            <p class="case__linha">105 FM, Rádio 102 FM e Cidade FM 103,7 · 2007 a 2011</p>
+            <p class="case__fonte">Sete documentos com o nome dele, sem cargo impresso, e seis grades, relógios e roteiros sem o nome dele.</p>
+            <p class="case__resumo">Entre 2007 e 2010, comunicados, roteiros e uma grade com o nome dele criam programas e acertam horários na 105 FM e na Cidade FM, e uma grade de 2010 desenha a noite da Rádio 102 FM. Em dezembro de 2011, ele deixou por escrito como montar a programação musical: tocar sempre sucesso, dosar os gêneros pelo mercado e pela estação do ano e, no fim, usar a intuição.</p>
+            <details class="case__mais">
+              <summary>O que os documentos mostram<span class="so-leitor">: Um método para a programação musical</span></summary>
+              <ul>
+                <li>O texto de dezembro de 2011, para um programador: um flash por hora, um mid por bloco e os gêneros dosados pelo mercado e pela estação.</li>
+                <li>Comunicados com o nome dele que criam programas e acertam horários na 105 FM e na Cidade FM, em 2007 e 2008.</li>
+                <li>Grades da noite da 105 FM e da Rádio 102 FM em 2010, com o nome dele e com os programas e os quadros de cada noite.</li>
+                <li>Um relógio musical da 105 FM de 2007, sem o nome dele, com o mesmo vocabulário, que é comum no meio: sucesso, mid e flash.</li>
+              </ul>
+            </details>
+          </div>
+          <figure class="case__figura">
+            <div class="case__capa case__capa--selos"><span class="selo selo--105fm"><img src="assets/logo-105fm-atual-branca.png" width="500" height="382" alt="105 FM" loading="lazy" decoding="async"></span><span class="selo selo--radio102"><img src="assets/logo-radio102-atual-branca.png" width="1080" height="825" alt="Rádio 102 FM" loading="lazy" decoding="async"></span><span class="selo selo--cidade1037"><img src="assets/logo-cidadefm-1037-atual-branca.png" width="1080" height="825" alt="Cidade FM 103,7" loading="lazy" decoding="async"></span></div>
+            <figcaption class="case__legenda">Logos atuais da 105 FM, da Rádio 102 FM e da Cidade FM 103,7.</figcaption>
+          </figure>
+        </article>
+        <article class="case" id="case-dia-a-dia" aria-labelledby="case-dia-a-dia-t">
+          <div class="case__corpo">
+            <h3 id="case-dia-a-dia-t">O ar e a equipe, no dia a dia</h3>
+            <p class="frentes-tags"><span class="so-leitor">Frente: </span><span>Artístico</span></p>
+            <p class="case__papel">Coordenador e diretor na rede de Criciúma</p>
+            <p class="case__linha">105 FM, Rádio 102 FM, Cidade FM 103,7 e outras rádios da rede · 2007 a 2011</p>
+            <p class="case__fonte">Catorze recados e escalas com o nome dele, de 2007 a 2011, sem cargo impresso.</p>
+            <p class="case__resumo">Os recados e as escalas com o nome dele mostram como ele conduzia a programação e a equipe de locução de várias rádios ao mesmo tempo: hora certa sempre no mesmo ponto da programação, escala dos locutores, troca das vinhetas conforme a estação do ano e promoções no ar.</p>
+            <details class="case__mais">
+              <summary>O que os documentos mostram<span class="so-leitor">: O ar e a equipe, no dia a dia</span></summary>
+              <ul>
+                <li>Uma norma para a 105 FM e a Rádio 102 FM, de 2007: hora certa depois da segunda música e na abertura do intervalo, na mesma voz do locutor.</li>
+                <li>Escalas de locução, na 105 FM em 2010 e na Cidade FM 90,7, de São José, em 2011.</li>
+                <li>Recados sobre plástica: trocar as vinhetas de inverno pelas de primavera.</li>
+                <li>Locutores de várias rádios orientados a “vestir a rádio” com uma promoção, com uma frase de base e o resto por conta deles.</li>
+              </ul>
+            </details>
+          </div>
+          <figure class="case__figura">
+            <div class="case__capa case__capa--selos"><span class="selo selo--105fm"><img src="assets/logo-105fm-atual-branca.png" width="500" height="382" alt="105 FM" loading="lazy" decoding="async"></span><span class="selo selo--cidade907"><img src="assets/logo-cidadefm-907-atual-branca.png" width="1080" height="825" alt="Cidade FM 90,7" loading="lazy" decoding="async"></span></div>
+            <figcaption class="case__legenda">Logos atuais de duas rádios dos recados e das escalas: a 105 FM e a Cidade FM 90,7, hoje Cidade FM Floripa.</figcaption>
+          </figure>
+        </article>
+        <article class="case" id="case-marca" aria-labelledby="case-marca-t">
+          <figure class="case__figura">
+            <div class="case__capa case__capa--contida"><img src="assets/capa-votacao-logo-cidadefm-2006-recorte.jpg" width="244" height="121" alt="Três versões do logotipo da Cidade FM 103,7, numeradas 3, 4 e 5, com 2, 2 e 6 votos." loading="lazy" decoding="async"></div>
+            <figcaption class="case__legenda">Parte da parcial da votação do novo logotipo da Cidade FM 103,7, agosto de 2006: três das seis versões. Material da rádio. No quadro inteiro estão também a versão 1, com 4 votos, e as versões 2 e 6, sem contagem de votos. <a href="assets/capa-votacao-logo-cidadefm-2006.jpg">Ver o quadro inteiro</a>.</figcaption>
+          </figure>
+          <div class="case__corpo">
+            <h3 id="case-marca-t">A marca das rádios e o anunciante</h3>
+            <p class="frentes-tags"><span class="so-leitor">Frentes: </span><span>Marketing</span><span class="so-leitor"> e </span><span>Comercial</span></p>
+            <p class="case__papel">Coordenador e diretor na rede de Criciúma</p>
+            <p class="case__linha">Rádio 102 FM, 105 FM, Cidade FM 103,7 e outras rádios da rede · 2006 a 2010</p>
+            <p class="case__fonte">Sete peças com o nome dele, duas com o cargo de diretor da rede; quatro delas tratam do site e dos blogs das rádios. As peças criativas são material das rádios.</p>
+            <p class="case__resumo">Um recado com o nome dele, de 2009, pede aos locutores da Rádio 102 FM o slogan dos 25 anos em toda abertura de microfone, e uma proposta com o nome dele, de 2010, oferece a divulgação de um show nas cinco rádios da rede. O material das rádios mostra também o cuidado com a marca e com o anunciante: aniversários com slogan e festa, troca de logotipo, Dia do Cliente e anúncios que vendem o rádio como meio.</p>
+            <details class="case__mais">
+              <summary>O que os documentos mostram<span class="so-leitor">: A marca das rádios e o anunciante</span></summary>
+              <ul>
+                <li>O recado de 2009 sobre o slogan dos 25 anos da Rádio 102 FM e a festa de aniversário.</li>
+                <li>Troca de marca, em material das rádios: a votação do novo logotipo da Cidade FM 103,7, em 2006, e as frases para os locutores citarem a nova marca da 105 FM, em 2008.</li>
+                <li>Relação com o anunciante, em material das rádios: o Dia do Cliente, um anúncio que vende o rádio como meio e um boletim com as lojas anunciantes.</li>
+                <li>A proposta de 2010 para o show, com o nome dele e o cargo de diretor da rede.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="case" id="case-promocoes" aria-labelledby="case-promocoes-t">
+          <div class="case__corpo">
+            <h3 id="case-promocoes-t">Promoções com patrocínio</h3>
+            <p class="frentes-tags"><span class="so-leitor">Frentes: </span><span>Marketing</span><span class="so-leitor"> e </span><span>Comercial</span></p>
+            <p class="case__papel">Da coordenação na Studio FM à direção na rede de Criciúma</p>
+            <p class="case__linha">105 FM, Rádio 102 FM, Studio FM e outras rádios · 2005 a 2011</p>
+            <p class="case__fonte">Seis documentos com o nome dele, dois com cargo impresso, e uma matéria de 2011 que o chama de diretor do grupo.</p>
+            <p class="case__resumo">O nome dele está numa proposta de promoção da Rádio 102 FM, de 2007, e em recados de 2010 e 2011 que pedem aos locutores para “vestir a rádio” com a promoção. O material das rádios mostra o modelo que se repetia: cupom nas lojas parceiras, chamadas com o nome dos patrocinadores, sorteio ao vivo ou prova final e texto para o ar com o resultado.</p>
+            <details class="case__mais">
+              <summary>O que os documentos mostram<span class="so-leitor">: Promoções com patrocínio</span></summary>
+              <ul>
+                <li>Uma proposta de 2007 da Rádio 102 FM, com o nome dele no fim: caminhão de prêmios, cupom nas lojas parceiras e sorteio com flash ao vivo. O cartaz da mesma promoção, na 105 FM, está na capa.</li>
+                <li>Recados com o nome dele para levar a promoção à fala dos locutores: em 2010, sempre que possível, nas entradas de intervalo e nas voltas de bloco; em 2011, em todas as entradas de intervalo e depois de desanunciar a música.</li>
+              </ul>
+            </details>
+          </div>
+          <figure class="case__figura">
+            <div class="case__capa"><img src="assets/capa-promocoes-105fm-2007.jpg" width="899" height="600" alt="Alto do cartaz da promoção Caminhão de Prêmios: Mamãe de Casa Cheia, da Rádio 105 FM, com a marca da rádio e a ilustração de uma mãe sorrindo." loading="lazy" decoding="async"></div>
+            <figcaption class="case__legenda">Cartaz da promoção na 105 FM, 2007. Material da rádio.</figcaption>
+          </figure>
+        </article>
+        <article class="case" id="case-comercial" aria-labelledby="case-comercial-t">
+          <div class="case__corpo">
+            <h3 id="case-comercial-t">Produtos, cotas e preço para a equipe de vendas</h3>
+            <p class="frentes-tags"><span class="so-leitor">Frente: </span><span>Comercial</span></p>
+            <p class="case__papel">Da coordenação na Studio FM à direção na rede de Criciúma</p>
+            <p class="case__linha">Studio FM; 105 FM, Jovem Pan 93,9 e outras três rádios da rede de Criciúma · anos 2000 a 2011</p>
+            <p class="case__fonte">Dez de treze documentos trazem o nome dele, seis com cargo impresso.</p>
+            <p class="case__resumo">Documentos com o nome dele, da Studio FM à rede de Criciúma, mostram o lado comercial do trabalho de coordenador e de diretor: propostas com plano de mídia e cotas, preço e desconto passados à equipe de vendas e produtos criados já para a venda. Em maio de 2007, na 105 FM, o cargo impresso era Diretor Artístico/Coml.</p>
+            <details class="case__mais">
+              <summary>O que os documentos mostram<span class="so-leitor">: Produtos, cotas e preço para a equipe de vendas</span></summary>
+              <ul>
+                <li>Propostas completas com o nome dele no fim: conceito, público, mecânica, plano de mídia e cotas.</li>
+                <li>Um recado de 2008 à equipe de vendas, com preço e desconto para o mercado local.</li>
+                <li>Ofertas das cinco rádios da rede num só pacote, com o cargo de diretor da rede, em 2010.</li>
+              </ul>
+            </details>
+          </div>
+          <figure class="case__figura">
+            <div class="case__capa case__capa--selos"><span class="selo selo--105fm"><img src="assets/logo-105fm-atual-branca.png" width="500" height="382" alt="105 FM" loading="lazy" decoding="async"></span><span class="selo selo--jovempan"><img src="assets/logo-jovempan-atual-branca.png" width="644" height="414" alt="Jovem Pan" loading="lazy" decoding="async"></span></div>
+            <figcaption class="case__legenda">Logos atuais da 105 FM e da Jovem Pan; na época, a 93,9 era afiliada da rede.</figcaption>
+          </figure>
+        </article>
+        <article class="case case--destaque" id="case-studio-fm" aria-labelledby="case-studio-fm-t">
+          <div class="case__corpo">
+            <h3 id="case-studio-fm-t">Nova programação da Studio FM</h3>
+            <p class="frentes-tags"><span class="so-leitor">Frentes: </span><span>Artístico</span><span class="so-leitor"> e </span><span>Comercial</span></p>
+            <p class="case__papel">Coordenador da rádio nos anos 2000; de volta em 2012</p>
+            <p class="case__linha">Studio FM 99,1 · Jaraguá do Sul (SC)</p>
+            <p class="case__fonte">Sete documentos com o nome dele, três com cargo impresso.</p>
+            <p class="case__resumo">O manual da nova programação, com o nome dele no fim, dá aos locutores a ordem das vinhetas, a hora certa e o slogan. Propostas de patrocínio de um programa da casa e de boletins de serviço também trazem o nome dele; a do programa traz o cargo de coordenador. Na volta, em 2012, um recado com o nome dele remarca a reunião artística dos locutores, no mês em que a rádio preparava a grade nova de junho.</p>
+            <section class="case__destaque" aria-labelledby="case-studio-fm-backstage-t">
+              <p class="case__destaque-rotulo">Backstage Studio FM</p>
+              <h4 id="case-studio-fm-backstage-t">Ana Castela no Backstage de verão</h4>
+              <p class="case__destaque-data">12 de janeiro de 2023 · Tonin Centro Eventos</p>
+              <p class="case__destaque-texto">O Backstage é a série de shows da própria Studio FM: entrada só com convite, distribuído pela programação da 99,1, e patrocinadores no oferecimento. Ana Castela fez a edição especial de verão.</p>
+              <p class="case__destaque-fonte">Material da rádio, sem o nome dele. Fonte: página da promoção no site da Studio FM e <a href="https://www.youtube.com/watch?v=RNw1zjkSbcE" target="_blank" rel="noopener">vídeo da rádio no YouTube<span class="so-leitor">, abre em nova aba</span></a>, de 19/01/2023.</p>
+              <details class="destaque__mais">
+                <summary>Outras edições do Backstage<span class="so-leitor">: Studio FM</span></summary>
+                <ul>
+                  <li>2015: Bruninho e Davi, no que a rádio chama de primeiro Backstage; Gabriel Valim.</li>
+                  <li>2016: Bruno e Sibilla; Felipe Araújo; João Neto e Frederico, no aniversário da rádio.</li>
+                  <li>2017: Os Travessos; Loubet, Gabriel Valim, Nando e Leo e Pedro Felipe, no aniversário.</li>
+                  <li>2019: Bruninho e Davi, nos 30 anos da rádio.</li>
+                  <li>2022: Diego e Victor Hugo; Hugo e Tiago; As Marcianas; US Agroboy, nos 33 anos.</li>
+                  <li>2023: Hungria Hip Hop, nos 34 anos.</li>
+                  <li>2024: Júlia e Rafaela.</li>
+                  <li>2025: Country Beat, nos 36 anos.</li>
+                  <li>2026: Corpo e Alma; Lucas e Higor, nos 37 anos, marcado para 4 de dezembro.</li>
+                </ul>
+              </details>
+            </section>
+            <details class="case__mais">
+              <summary>O que os documentos mostram<span class="so-leitor">: Nova programação da Studio FM</span></summary>
+              <ul>
+                <li>Três propostas e projetos da rádio, com o cargo impresso de coordenador e sem o ano no texto.</li>
+                <li>O manual da nova programação, com o nome dele no fim: vinhetas entre os blocos, hora certa obrigatória e o slogan a cada abertura de microfone.</li>
+                <li>Projetos de boletins de serviço feitos para a venda, com o nome dele (um deles não nomeia a rádio).</li>
+                <li>Material da rádio: o calendário de janeiro e fevereiro de 2004, um relatório de 2004 que conta como a grade foi dividida em programas menores para vender patrocínio por programa e a chamada de estreia da nova programação, que não traz o ano.</li>
+                <li>Material da rádio de 2012: a chamada “Dia 04 de junho tem novidade no ar” e a grade nova.</li>
+              </ul>
+            </details>
+          </div>
+          <figure class="case__figura">
+            <div class="case__capa case__capa--selos"><span class="selo selo--studiofm"><img src="assets/logo-studiofm-atual.png" width="500" height="228" alt="Studio FM 99,1" loading="lazy" decoding="async"></span></div>
+            <figcaption class="case__legenda">Logo atual da Studio FM 99,1.</figcaption>
+          </figure>
+        </article>
+    </div>
+  </section>
+
+  <section id="radios" class="radios" aria-labelledby="h-radios">
+    <div class="container radios__topo">
+      <h2 id="h-radios" class="titulo-sistema"><span class="leve">A trajetória,</span> rádio a rádio</h2>
+      <p>Emissoras e rede em que Luciano trabalhou. Cada linha diz de onde vem a informação: documento ou imprensa da época, ou relato.</p>
+    </div>
+
+    <div class="radios__dial">
+      <div class="container">
+        <div class="dial dial--rolagem" aria-hidden="true">
+          <div class="dial__trilho">
+          <span class="dial__ano" style="--ano:1985">1985</span>
+          <span class="dial__ano dial__ano--menor" style="--ano:1990">1990</span>
+          <span class="dial__ano" style="--ano:1995">1995</span>
+          <span class="dial__ano dial__ano--menor" style="--ano:2000">2000</span>
+          <span class="dial__ano" style="--ano:2005">2005</span>
+          <span class="dial__ano dial__ano--menor" style="--ano:2010">2010</span>
+          <span class="dial__ano" style="--ano:2015">2015</span>
+          <span class="dial__ano dial__ano--menor" style="--ano:2020">2020</span>
+          <span class="dial__ano" style="--ano:2026">2026</span>
+          <svg class="dial__ticks" preserveAspectRatio="none"><use href="#escala" width="100%" height="100%"/></svg>
+          <div class="dial__curso"><div class="dial__agulha"></div></div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <ol class="grade" role="list">
+
+        <li class="grade__linha" id="transamerica" data-ano="1990">
+          <p class="grade__anos" aria-hidden="true">A partir de 1990</p>
+          <div class="grade__casa">
+            <span class="selo selo--transamerica selo--placa-alta"><img src="assets/logo-transamerica-fm-1001.webp" width="1231" height="2000" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Rádio Transamérica<span class="so-leitor">, a partir de 1990</span></h3>
+              <p class="grade__cidade">São Paulo (SP) · cabeça de rede</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__funcao">Operador e repórter em eventos esportivos, produtor de humorístico e jornalista credenciado.</p>
+            <p>Designado pela emissora para a transmissão da Copa do Mundo de 1994, nos Estados Unidos. Credenciado como imprensa no Carnaval do Rio de 1993. Um dos três produtores do Fuzuê, programa de humor que ia ao ar para as 31 emissoras da rede.</p>
+            <p class="grade__fonte">Fontes: credenciais de 1992 e 1993, a carta da rádio de 1994 e uma reportagem sobre o Fuzuê. O ano de entrada vem da trajetória que a família enviou; falta o Luciano conferir.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="nativa" data-ano="1997">
+          <p class="grade__anos" aria-hidden="true">1997</p>
+          <div class="grade__casa">
+            <span class="selo selo--nativa"><img src="assets/logo-nativa-atual-provisoria.png" width="1140" height="361" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Rádio Nativa<span class="so-leitor">, 1997</span></h3>
+              <p class="grade__cidade">São Paulo (SP)</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__fonte">Ano e rádio pela trajetória que a família enviou; falta o Luciano conferir.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="difusora" data-ano="1998">
+          <p class="grade__anos" aria-hidden="true">1998</p>
+          <div class="grade__casa">
+            <span class="selo selo--difusora"><img src="assets/logo-difusora-atual.png" width="1446" height="485" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Rádio Difusora<span class="so-leitor">, 1998</span></h3>
+              <p class="grade__cidade">Ribeirão Preto (SP)</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__fonte">Ano e rádio pela trajetória que a família enviou; falta o Luciano conferir.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="cidade-sao-paulo" data-ano="1999">
+          <p class="grade__anos" aria-hidden="true">1999</p>
+          <div class="grade__casa">
+            <span class="selo selo--cidadesp"><img src="assets/logo-radio-cidade-sp-969.webp" width="1752" height="897" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Rádio Cidade<span class="so-leitor">, 1999</span></h3>
+              <p class="grade__cidade">São Paulo (SP)</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__fonte">Ano e rádio pela trajetória que a família enviou; falta o Luciano conferir.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="studio-fm-1999" data-ano="1999">
+          <p class="grade__anos" aria-hidden="true">1999</p>
+          <div class="grade__casa">
+            <span class="selo selo--studiofm"><img src="assets/logo-studiofm-atual.png" width="500" height="228" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Studio FM<span class="so-leitor">, 1999</span></h3>
+              <p class="grade__cidade">Jaraguá do Sul (SC)</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__funcao">Primeira passagem pela rádio, segundo ele, numa revista de 2014.</p>
+            <p class="grade__fonte">Ano e rádio pela trajetória que a família enviou; falta o Luciano conferir.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="radio-105-fm" data-ano="2000">
+          <p class="grade__anos" aria-hidden="true">2000</p>
+          <div class="grade__casa">
+            <span class="selo selo--105fm"><img src="assets/logo-105fm-atual-branca.png" width="500" height="382" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Rádio 105 FM<span class="so-leitor">, 2000</span></h3>
+              <p class="grade__cidade">Criciúma (SC)</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__funcao">Coordenação da rádio, segundo ele, numa revista de 2014.</p>
+            <p class="grade__fonte">Ano pela trajetória que a família enviou e pela revista; falta o Luciano conferir.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="cidade-tubarao" data-ano="2001">
+          <p class="grade__anos" aria-hidden="true">2001</p>
+          <div class="grade__casa">
+            <span class="selo selo--cidade1037"><img src="assets/logo-cidadefm-1037-atual-branca.png" width="1080" height="825" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Rádio Cidade<span class="so-leitor">, 2001</span></h3>
+              <p class="grade__cidade">Tubarão (SC)</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__fonte">Ano e rádio pela trajetória que a família enviou; falta o Luciano conferir.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="studio-fm-2003" data-ano="2003">
+          <p class="grade__anos" aria-hidden="true">2003–2006</p>
+          <div class="grade__casa">
+            <span class="selo selo--studiofm"><img src="assets/logo-studiofm-atual.png" width="500" height="228" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Studio FM<span class="so-leitor">, de 2003 a 2006</span></h3>
+              <p class="grade__cidade">99,1 · Jaraguá do Sul (SC)</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__funcao">Coordenador da rádio.</p>
+            <p>O acervo guarda o manual da nova programação para os locutores, sem data e com o nome dele no fim, e o material da estreia de 2004. Integrou uma das primeiras formações do humorístico Chá das 5.</p>
+            <p class="grade__fonte">Fontes: imprensa de 2004 e 2005 e três documentos com o cargo impresso. O período de 2003 a 2006 vem da trajetória que a família enviou; falta o Luciano conferir.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="rede-catarinense" data-ano="2006">
+          <p class="grade__anos" aria-hidden="true">2006–2012</p>
+          <div class="grade__casa">
+            <span class="selo selo--epoca selo--rcr"><img src="assets/logo-rcr-2011.jpg" width="656" height="246" alt="Marca da RCR em 2011" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Rede de rádios de Criciúma<span class="so-leitor">, de 2006 a 2012</span></h3>
+              <p class="grade__cidade">Rede Sul de Rádios (2008 e 2009) e Rede Catarinense de Rádios (de 2010 em diante) · sul de Santa Catarina e, a partir de 2010, Grande Florianópolis</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__funcao">Cargos impressos em documentos da época, com quantos documentos trazem cada um:</p>
+            <ul class="grade__cargos" role="list">
+              <li><b>2007</b> <span>Diretor Artístico/Coml (maio) e Coordenador (outubro), na 105&nbsp;FM<span class="so-leitor">,</span> <span class="grade__cargos-n">4 documentos</span></span></li>
+              <li><b>2008</b> <span>Diretor Jovem Pan e Rádio Cidade<span class="so-leitor">,</span> <span class="grade__cargos-n">1 documento</span></span></li>
+              <li><b>2008</b> <span>Diretor Artístico, Rede Sul de Rádios, na arte do cartão de visita<span class="so-leitor">,</span> <span class="grade__cargos-n">1 imagem</span></span></li>
+              <li><b>2008</b> <span>Diretor, Rádio 105 FM<span class="so-leitor">,</span> <span class="grade__cargos-n">1 documento</span></span></li>
+              <li><b><span aria-hidden="true">2008–2009</span><span class="so-leitor">de 2008 a 2009</span></b> <span>Diretor, Rede Sul de Rádios<span class="so-leitor">,</span> <span class="grade__cargos-n">2 documentos</span></span></li>
+              <li><b><span aria-hidden="true">2010–2011</span><span class="so-leitor">de 2010 a 2011</span></b> <span>Diretor, Rede Catarinense de Rádios<span class="so-leitor">,</span> <span class="grade__cargos-n">9 documentos e imagens</span></span></li>
+              <li><b>2011</b> <span>Diretor do grupo, numa matéria de jornal<span class="so-leitor">,</span> <span class="grade__cargos-n">1 matéria</span></span></li>
+              <li><b>2011</b> <span>Diretor de programação do Grupo RCR<span class="so-leitor">,</span> <span class="grade__cargos-n">1 documento</span></span></li>
+              <li><b>2012</b> <span>Diretor Artístico e de Programação, na 105&nbsp;FM<span class="so-leitor">,</span> <span class="grade__cargos-n">1 documento</span></span></li>
+            </ul>
+            <p class="logos-legenda" id="legenda-logos-rede">Rádios da rede, com a logo de cada marca em dezembro de 2026. A Jovem Pan aparece com a logo atual da rede nacional; na época, a 93,9 era afiliada dela. A Band FM 89,1 e a Cidade FM 91,1, de Içara, aparecem com a marca de 2011. A logo da Monte Carlo FM, uma das duas Montecarlo de 2011, traz a frequência de hoje, 107,9.</p>
+            <ul class="selos-linha" role="list">
+              <li class="selo selo--105fm"><img src="assets/logo-105fm-atual-branca.png" width="500" height="382" alt="105 FM" loading="lazy" decoding="async"></li>
+              <li class="selo selo--jovempan"><img src="assets/logo-jovempan-atual-branca.png" width="644" height="414" alt="Jovem Pan, logo atual da rede nacional" loading="lazy" decoding="async"></li>
+              <li class="selo selo--epoca selo--bandfm"><img src="assets/logo-bandfm-891-2011.jpg" width="242" height="138" alt="Band FM 89,1, marca de 2011" loading="lazy" decoding="async"></li>
+              <li class="selo selo--cidade1037"><img src="assets/logo-cidadefm-1037-atual-branca.png" width="1080" height="825" alt="Cidade FM 103,7, de Tubarão" loading="lazy" decoding="async"></li>
+              <li class="selo selo--epoca selo--cidade911"><img src="assets/logo-cidadefm-tubarao-icara-2011.jpg" width="219" height="186" alt="Cidade FM 91,1, de Içara, marca de 2011" loading="lazy" decoding="async"></li>
+              <li class="selo selo--radio102"><img src="assets/logo-radio102-atual-branca.png" width="1080" height="825" alt="Rádio 102 FM" loading="lazy" decoding="async"></li>
+              <li class="selo selo--cidade907"><img src="assets/logo-cidadefm-907-atual-branca.png" width="1080" height="825" alt="Cidade FM 90,7" loading="lazy" decoding="async"></li>
+              <li class="selo selo--montecarlo"><img src="assets/logo-montecarlo-tubarao-atual-branca.png" width="1080" height="450" alt="Monte Carlo FM, hoje em 107,9" loading="lazy" decoding="async"></li>
+            </ul>
+            <p>Segundo o material da própria rede, entre 2009 e 2011 a Band FM foi relançada e quatro emissoras novas entraram no ar. A imprensa registrou a estreia da Cidade FM de Içara, numa matéria que o chama de diretor do grupo, e o lançamento das duas Montecarlo, anunciado por ele em 2011. Em 2009, recebeu a homenagem Café Concerto, da Fundação Cultural de Criciúma, por serviços prestados à radiofonia do sul de Santa Catarina.</p>
+            <p class="grade__fonte">Fontes: documentos e imagens da época com nome e cargo, de 2007 a 2012, a imprensa de 2011 e a homenagem de 2009. O início, em 2006, vem de um desses documentos.</p>
+          </div>
+        </li>
+
+        <li class="grade__linha" id="studio-fm" data-ano="2012">
+          <p class="grade__anos" aria-hidden="true">2012<span class="grade__anos-nota">na imprensa até 2023</span></p>
+          <div class="grade__casa">
+            <span class="selo selo--studiofm"><img src="assets/logo-studiofm-atual.png" width="500" height="228" alt="" loading="lazy" decoding="async"></span>
+            <div>
+              <h3>Studio FM<span class="so-leitor">, 2012, na imprensa até 2023</span></h3>
+              <p class="grade__cidade">99,1 · Jaraguá do Sul (SC)</p>
+            </div>
+          </div>
+          <div class="grade__feito">
+            <p class="grade__funcao">De volta à rádio. A imprensa de 2013 o apresenta como diretor artístico, contratado no ano anterior, e o chama assim até 2023.</p>
+            <p>Em maio de 2012, um recado com o nome dele remarcou a reunião artística dos locutores, na preparação da grade nova de junho. Em 2013, a imprensa do setor registrou a troca do pop-rock pelo popular, com nova grade, plástica e vinhetas cantadas, e noticiou o sorteio de uma promoção da rádio cujo prêmio previa uma viagem a Barcelona para um pai e o filho, com uma partida do time.</p>
+            <p class="grade__fonte">Fontes: um recado de maio de 2012 e imprensa de 2013 a 2023.</p>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
   <section class="objetivo" aria-labelledby="h-objetivo">
     <div class="container objetivo__grade">
       <h2 id="h-objetivo" class="so-leitor">O objetivo e o convite</h2>
       <p class="objetivo__frase" data-fala>Enfim, meu objetivo é tornar a sua emissora uma rádio desejada, grande, próspera, feliz e principalmente, muito muito lucrativa!!!!</p>
       <div class="convite">
         <p><span data-fala>Se você se interessou, me pergunte como.</span> <span data-fala>Vamos bater um papo e tomar um café.</span></p>
-        <a class="botao" href="https://wa.me/5547999712607?text=Ol%C3%A1%2C%20Luciano%21%20Me%20interessei.%20Vamos%20marcar%20um%20caf%C3%A9%20para%20falar%20da%20minha%20r%C3%A1dio%3F" target="_blank" rel="noopener">Vamos bater um papo<span class="so-leitor">, abre o WhatsApp</span></a>
+        <a class="botao" href="#conversa" data-mensagem="Olá, Luciano! Me interessei. Vamos marcar um café para falar da minha rádio?">Vamos bater um papo</a>
       </div>
     </div>
   </section>
@@ -574,7 +1180,12 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <section id="quem" class="quem" aria-labelledby="h-quem">
     <div class="container quem__grade">
       <h2 id="h-quem" class="titulo-sistema"><span class="leve">Quem</span> sou eu</h2>
-
+      <div class="quem__foto">
+        <figure>
+          <img src="assets/foto-acervo-cabine.jpg" width="1200" height="911" loading="lazy" decoding="async" alt="Fotografia antiga do acervo da família: um homem de óculos e fone de ouvido fala ao microfone numa cabine de rádio, ao lado da mesa de som.">
+          <figcaption class="quem__legenda">Acervo da família.</figcaption>
+        </figure>
+      </div>
       <div class="quem__texto fala">
         <p data-fala>Em tempo: imagino que você já tenha ouvido muitas promessas durante toda a trajetória da empresa, então quero deixar uma coisa muito clara, eu já passei por todos os departamentos de uma rádio comercial, experienciei inúmeros mercados comerciais, assim sendo conheço os muitos problemas de uma emissora de rádio.</p>
         <p data-fala>Resumindo: faço consultoria séria e focada. Com base em experiências e convívio no meio. <span class="filosofia">Minha filosofia é “arregaçar as mangas” e “botar a mão”, sem enrolação.</span></p>
@@ -588,7 +1199,7 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <p class="final__frase" data-fala>Eu sou Luciano Zerbinatti e tenho certeza, posso te ajudar muito!</p>
       <div class="contato" id="contato">
         <a class="botao" href="https://wa.me/5547999712607?text=Ol%C3%A1%2C%20Luciano!%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20a%20minha%20r%C3%A1dio." target="_blank" rel="noopener">Vamos bater um papo pelo WhatsApp<span class="so-leitor">, abre o WhatsApp</span></a>
-
+        <p class="contato__email">Ou por e-mail: <a href="mailto:contato@lucianozerbinatti.com">contato@lucianozerbinatti.com</a></p>
       </div>
       <p class="despedida" data-fala>Grande abraço, fica com Deus!</p>
     </div>
@@ -598,7 +1209,7 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 <footer class="rodape">
   <div class="container">
-    <p>Luciano Zerbinatti · <span class="sem-quebra">Consultoria para rádios</span></p>
+    <p>Luciano Zerbinatti · <span class="sem-quebra">Consultoria para rádios</span> · <a href="mailto:contato@lucianozerbinatti.com">contato@lucianozerbinatti.com</a></p>
   </div>
   <a class="whatsapp" href="https://wa.me/5547999712607?text=Ol%C3%A1%2C%20Luciano!%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20a%20minha%20r%C3%A1dio." target="_blank" rel="noopener" aria-label="Vamos bater um papo pelo WhatsApp, abre o WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
@@ -613,6 +1224,56 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     if (entradas.some(e => e.isIntersecting)) { dial.classList.add('dial--tocar'); olho.disconnect(); }
   }, { threshold: .6 });
   olho.observe(dial);
+})();
+(() => {
+  const meta = document.querySelector('meta[name="contato-whatsapp"]');
+  const numero = meta ? meta.content.replace(/\D/g, '') : '';
+  if (numero.length < 12) return;
+  const padrao = 'Olá, Luciano! Vim pelo seu site e quero conversar sobre a minha rádio.';
+  const zap = texto => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
+  const aviso = '<span class="so-leitor">, abre o WhatsApp</span>';
+  const abrir = a => { a.target = '_blank'; a.rel = 'noopener'; };
+  document.querySelectorAll('a.botao[href="#conversa"]').forEach(botao => {
+    botao.href = zap(botao.dataset.mensagem || padrao);
+    abrir(botao);
+    botao.insertAdjacentHTML('beforeend', aviso);
+  });
+})();
+(() => {
+  const secao = document.getElementById('radios');
+  const faixa = document.querySelector('.radios__dial');
+  const dial = document.querySelector('.dial--rolagem');
+  const agulha = dial && dial.querySelector('.dial__agulha');
+  const grade = document.querySelector('.grade');
+  const linhas = grade ? [...grade.querySelectorAll('.grade__linha[data-ano]')] : [];
+  if (!secao || !faixa || !agulha || !linhas.length) return;
+  secao.classList.add('radios--fixa');
+  faixa.classList.add('radios__dial--fixa');
+  dial.classList.add('dial--sintonia');
+  grade.classList.add('grade--sintonia');
+  let pedido = false, atual = null;
+  const visivel = linha => linha.getClientRects().length > 0;
+  const sintonizar = () => {
+    pedido = false;
+    const fim = Math.max(0, faixa.getBoundingClientRect().bottom);
+    const leitura = fim + Math.min(120, Math.max(0, (innerHeight - fim) / 2));
+    let alvo = linhas.find(visivel);
+    if (!alvo) return;
+    for (const linha of linhas) {
+      if (!visivel(linha)) continue;
+      if (linha.getBoundingClientRect().top <= leitura) alvo = linha;
+    }
+    if (alvo === atual) return;
+    if (atual) atual.classList.remove('grade__linha--no-ar');
+    alvo.classList.add('grade__linha--no-ar');
+    atual = alvo;
+    const pos = (Number(alvo.dataset.ano) - 1985) / 41 * 100;
+    agulha.style.transform = 'translateX(' + pos.toFixed(3) + '%)';
+  };
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(sintonizar); } };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  sintonizar();
 })();
 (() => {
   const raiz = document.documentElement;
